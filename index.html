@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261128b">
 </head>
 <body>
   <canvas class="pool" aria-hidden="true"></canvas>
@@ -350,9 +350,9 @@
                     <span><em class="add">+12</em> <em class="del">−3</em></span>
                   </div>
                   <pre class="insp-diff"><code><span class="dl ctx"> 37 <span class="kw">const</span> chunk = opts.chunk ?? CHUNK;</span>
-<span class="dl del">−38 <span class="kw">for</span> (<span class="kw">let</span> i = <span class="n">0</span>; i &lt; MAX; i++) {</span>
+<span class="dl del">−38 <span class="kw">for</span> (<span class="kw">let</span> i = <span class="n">0</span>; i &lt; N; i++) {</span>
 <span class="dl del">−39   <span class="kw">if</span> (!res.ok) <span class="kw">continue</span>;</span>
-<span class="dl add">+38 <span class="kw">for</span> (<span class="kw">let</span> i = <span class="n">0</span>; i &lt; MAX &amp;&amp; <span class="fn">retry</span>(e); i++) {</span>
+<span class="dl add">+38 <span class="kw">for</span> (<span class="kw">let</span> i = <span class="n">0</span>; i &lt; N &amp;&amp; <span class="fn">retry</span>(e); i++) {</span>
 <span class="dl add">+39   <span class="kw">if</span> (res.status === <span class="n">413</span>) chunk /= <span class="n">2</span>;</span>
 <span class="dl add">+40   <span class="kw">await</span> <span class="fn">sleep</span>(<span class="fn">backoff</span>(i));</span>
 <span class="dl ctx"> 41 }</span></code></pre>
@@ -1384,7 +1384,7 @@
     </div>
   </div>
 
-  <script src="motion.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="motion.js?v=20261128b" defer></script>
+  <script src="app.js?v=20261128b" defer></script>
 </body>
 </html>

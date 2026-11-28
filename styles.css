@@ -695,7 +695,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 /* Code View inside Atelier */
 .code-layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) 310px;
+  grid-template-columns: 192px minmax(0, 1fr) 318px;
   height: 100%;
 }
 .code-layout.no-inspector { grid-template-columns: 205px minmax(0, 1fr); }
