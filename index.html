@@ -1,95 +1,177 @@
 <!doctype html>
-<html lang="en" data-mode="developer">
+<html lang="en" data-mode="developer" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hearth — a coding agent that lives on your machine</title>
-  <meta name="description" content="Hearth is a calm desktop coding agent for local models. Two versions, every step visible, every edit reversible.">
-  <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ebe6dc' d='M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z'/%3E%3Cpath fill='%23f29a4b' d='M12 12l3 4.5-3 4.5-3-4.5Z'/%3E%3C/svg%3E">
+  <title>Hearth Atelier — One local machine. Every kind of work.</title>
+  <meta name="description" content="Hearth Atelier is a native macOS and iPhone workspace for local AI on Apple Silicon: coding agent, Days, five creative studios, scientific Academy, Hugging Face Hub, and encrypted local privacy.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4e3de' d='M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z'/%3E%3Cpath fill='%23f08c4b' d='M12 12l3 4.5-3 4.5-3-4.5Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <canvas class="pool" aria-hidden="true"></canvas>
 
+  <!-- Top Navigation Bar -->
   <header class="topbar">
-    <a class="brand" href="#hero" aria-label="Hearth, back to the top">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="arch" d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/><path class="ember" d="M12 12l3 4.5-3 4.5-3-4.5Z"/></svg>
+    <a class="brand" href="#hero" aria-label="Hearth Atelier, back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="arch" d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/>
+        <path class="ember" d="M12 12l3 4.5-3 4.5-3-4.5Z"/>
+      </svg>
       <span>Hearth</span>
+      <span class="brand-sub">Atelier</span>
     </a>
-    <nav class="toplinks" aria-label="Sections">
+
+    <nav class="toplinks" aria-label="Page sections">
       <a href="#journey">Story</a>
-      <a href="#watch">Watch</a>
+      <a href="#workspace">Atelier</a>
+      <a href="#studios">Studios</a>
       <a href="#firsts">Firsts</a>
-      <a href="#desk">Desk</a>
-      <a href="#numbers">Numbers</a>
+      <a href="#silicon">Silicon</a>
+      <a href="#iphone">iPhone</a>
+      <a href="#numbers">Measured</a>
     </nav>
-    <div class="mode" role="radiogroup" aria-label="How much detail this page shows">
-      <button type="button" role="radio" data-set-mode="simple" aria-checked="false">Simple</button>
-      <button type="button" role="radio" data-set-mode="developer" aria-checked="true">Developer</button>
+
+    <div class="top-controls">
+      <button type="button" class="cmd-trigger" data-open-palette aria-label="Open command palette">
+        <span class="cmd-trigger-label">Jump</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <div class="seg-group" role="radiogroup" aria-label="Color theme">
+        <button type="button" role="radio" data-set-theme="dark" aria-checked="true" title="Obsidian & Ember dark theme">Obsidian</button>
+        <button type="button" role="radio" data-set-theme="light" aria-checked="false" title="Warm Architectural Paper light theme">Paper</button>
+      </div>
+
+      <div class="seg-group mode" role="radiogroup" aria-label="Detail level">
+        <button type="button" role="radio" data-set-mode="simple" aria-checked="false">Simple</button>
+        <button type="button" role="radio" data-set-mode="developer" aria-checked="true">Developer</button>
+      </div>
     </div>
   </header>
 
+  <!-- Left Chapter Spine (auto-populated) -->
   <nav class="spine" aria-label="Page timeline"></nav>
 
   <main>
-    <!-- 1 ─────────────────────────────────────────────────────────── -->
+    <!-- 1. HERO ───────────────────────────────────────────────────── -->
     <section id="hero" class="hero" data-chapter="Hearth">
       <div class="hero-mark" aria-hidden="true">
-        <canvas class="flame" data-flame width="300" height="300"></canvas>
-        <svg viewBox="0 0 24 24"><path class="arch-draw" pathLength="1" d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/></svg>
+        <canvas class="flame" data-flame width="320" height="320"></canvas>
+        <svg viewBox="0 0 24 24">
+          <path class="arch-draw" pathLength="1" d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/>
+        </svg>
         <span class="hero-ember"></span>
       </div>
-      <h1 class="display" data-kinetic>A coding agent that<br>lives on your machine.</h1>
-      <p class="lede">
-        <span class="m-simple">Tell it what you want in plain words. Hearth reads your project, makes the change, and shows you exactly what it did — with one click to undo.</span>
-        <span class="m-dev">A desktop harness for local models: prompt-cache aware, every step measured, every edit snapshotted and reversible, every command approvable — and testable in a sandboxed copy first.</span>
+
+      <p class="hero-eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Hearth Atelier · Apple Silicon &amp; iPhone</span>
       </p>
+
+      <h1 class="display" data-kinetic>One machine.<br>Every kind of work.</h1>
+
+      <p class="lede">
+        <span class="m-simple">A calm desktop and iPhone studio for AI that lives entirely on your Mac. Write code, make pictures, direct films with sound, compose music, speak with voices, polish prose, and learn science — with every step visible and reversible.</span>
+        <span class="m-dev">A native Tauri + Bun + SwiftUI harness for Apple Silicon: prompt-cache-aware coding agent, five cooperative MLX media studios, built-in scientific Academy, Hugging Face RAM-fit Hub, slot hibernation, encrypted sidecar, and Tailscale iPhone companion.</span>
+      </p>
+
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#watch">Watch it work</a>
-        <a class="btn" href="#firsts">See what's new</a>
+        <a class="btn btn-solid" href="#workspace">Explore the Atelier</a>
+        <a class="btn" href="#studios">Try the 5 Studios</a>
+        <button type="button" class="btn btn-ghost" data-open-palette><span>Command palette</span> <kbd>⌘K</kbd></button>
       </div>
+
+      <!-- Authentic Hearth Welcome Posture Strip -->
+      <div class="posture-strip" role="group" aria-label="Hearth machine posture">
+        <span class="posture-item"><i class="dot-ok" aria-hidden="true"></i>Local only by default</span>
+        <span class="posture-sep" aria-hidden="true">·</span>
+        <span class="posture-item">10 workspaces</span>
+        <span class="posture-sep" aria-hidden="true">·</span>
+        <span class="posture-item m-dev">4,702 tests green · 858 commits</span>
+        <span class="posture-item m-simple">Every edit snapshotted &amp; undoable</span>
+        <span class="posture-sep" aria-hidden="true">·</span>
+        <span class="posture-item m-dev">AES-GCM sidecar + Tailscale iOS</span>
+        <span class="posture-item m-simple">Mac + iPhone over Tailscale</span>
+      </div>
+
+      <p class="hero-note">
+        Two modes &amp; two surfaces, just like the app:
+        <button type="button" class="link" data-toggle-mode>Switch to <span class="m-dev">Simple</span><span class="m-simple">Developer</span></button> <kbd>⌘⇧M</kbd>
+        <span class="sep-dot" aria-hidden="true">·</span>
+        <button type="button" class="link" data-toggle-theme>Switch to <span class="t-dark">Warm Paper</span><span class="t-light">Obsidian</span></button> <kbd>⌘⇧L</kbd>
+      </p>
+
       <a class="scroll-cue" href="#journey" aria-label="Scroll to the story"><span></span>Scroll</a>
-      <p class="hero-note">This page has two versions, like the app. <button type="button" class="link" data-toggle-mode>Switch to <span class="m-dev">Simple</span><span class="m-simple">Developer</span></button> <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></p>
     </section>
 
+    <!-- Dual Velocity Marquee -->
     <div class="marquee" aria-hidden="true" data-marquee>
-      <div class="mq-row" data-dir="1"><span>Simple &amp; Developer</span><i></i><span>Replay</span><i></i><span>Cache ribbon</span><i></i><span>Blind-edit warning</span><i></i><span>Try in a copy first</span><i></i><span>Chat blame</span><i></i><span>The Desk</span><i></i><span>Rewind</span><i></i><span>Side questions</span><i></i></div>
-      <div class="mq-row" data-dir="-1"><span>Review mode</span><i></i><span>Find in chat</span><i></i><span>Worktree chats</span><i></i><span>Tool servers</span><i></i><span>Undo one hunk</span><i></i><span>Comment on a passage</span><i></i><span>Search every chat</span><i></i><span>Export</span><i></i><span>Local models</span><i></i></div>
+      <div class="mq-row" data-dir="1">
+        <span>Hearth Atelier</span><i></i><span>Code &amp; Diffs</span><i></i><span>Days 24h Record</span><i></i><span>Film · MiniMax H3</span><i></i><span>Pictures · Qwen 2.1</span><i></i><span>Music · ACE-Step 1.5</span><i></i><span>Voice &amp; Talk</span><i></i><span>Rewrite</span><i></i><span>Hearth Academy</span><i></i><span>iPhone over Tailscale</span><i></i>
+      </div>
+      <div class="mq-row" data-dir="-1">
+        <span>RAM Fit Simulator</span><i></i><span>Hugging Face Hub</span><i></i><span>Flash Hibernation</span><i></i><span>Replay</span><i></i><span>Cache Ribbon</span><i></i><span>Blind-Edit Lens</span><i></i><span>Try in a Copy First</span><i></i><span>Chat Blame</span><i></i><span>Encrypted Sidecar</span><i></i><span>Truth, to Scale</span><i></i>
+      </div>
     </div>
 
-    <!-- The journey: pinned, scrubbed by scroll ─────────────────────── -->
+    <!-- 2. THE JOURNEY (Pinned Scroll-Scrubbed) ───────────────────── -->
     <section id="journey" class="journey" data-chapter="The journey">
       <div class="j-sticky">
         <div class="j-inner">
-          <ol class="j-phases" aria-label="What happens to one request">
-            <li data-phase="0" data-n="1"><b>You ask</b><small><span class="m-simple">In plain words, like you would ask a colleague.</span><span class="m-dev">One message; the prompt prefix stays byte-stable for the cache.</span></small><i class="bar"><i></i></i></li>
-            <li data-phase="1" data-n="2"><b>It reads what it needs</b><small><span class="m-simple">It opens the files that matter and searches the code.</span><span class="m-dev">read / grep with exact line ranges, recorded for the blind-edit check.</span></small><i class="bar"><i></i></i></li>
-            <li data-phase="2" data-n="3"><b>It makes the change</b><small><span class="m-simple">A small, exact edit — every line snapshotted.</span><span class="m-dev">Edit with a recorded diff; snapshot before, hunk fingerprints after.</span></small><i class="bar"><i></i></i></li>
-            <li data-phase="3" data-n="4"><b>It proves it</b><small><span class="m-simple">It runs your tests, right there.</span><span class="m-dev">bun test upload, exit code and output captured with the step.</span></small><i class="bar"><i></i></i></li>
-            <li data-phase="4" data-n="5"><b>It tells you exactly what changed</b><small><span class="m-simple">One line you can trust, and one click to undo.</span><span class="m-dev">The ledger: files, commands, checks, blind edits. Revert · Fork · Replay.</span></small><i class="bar"><i></i></i></li>
-          </ol>
+          <div class="j-left">
+            <p class="kicker">How a turn travels</p>
+            <ol class="j-phases" aria-label="What happens to one request">
+              <li data-phase="0" data-n="1">
+                <b>You ask</b>
+                <small><span class="m-simple">In plain words, like asking a colleague right at your desk.</span><span class="m-dev">Encrypted over loopback transport; prompt prefix stays byte-stable for KV reuse.</span></small>
+                <i class="bar"><i></i></i>
+              </li>
+              <li data-phase="1" data-n="2">
+                <b>It reads what it needs</b>
+                <small><span class="m-simple">Opens the exact files that matter in a fraction of a millisecond.</span><span class="m-dev">Retained I/O worker reads in 0.20 ms; seen-line ranges logged for blind-edit checks.</span></small>
+                <i class="bar"><i></i></i>
+              </li>
+              <li data-phase="2" data-n="3">
+                <b>It makes the change</b>
+                <small><span class="m-simple">A surgical edit with automatic undo snapshots before a byte is touched.</span><span class="m-dev">Atomic staged write with byte-revision check, syntax-colored diff &amp; hunk fingerprints.</span></small>
+                <i class="bar"><i></i></i>
+              </li>
+              <li data-phase="3" data-n="4">
+                <b>It proves it</b>
+                <small><span class="m-simple">Runs your tests right there inside a network-sandboxed terminal.</span><span class="m-dev">bun test upload under macOS sandbox; exit code, output and timing saved as a receipt.</span></small>
+                <i class="bar"><i></i></i>
+              </li>
+              <li data-phase="4" data-n="5">
+                <b>It closes the ledger</b>
+                <small><span class="m-simple">One honest summary you can trust, with one click to review or undo.</span><span class="m-dev">Files, commands, checks, blind edits, exact prefill/decode stats. Revert · Fork · Replay.</span></small>
+                <i class="bar"><i></i></i>
+              </li>
+            </ol>
+          </div>
+
           <div class="j-stage" data-jstage>
             <canvas class="j-canvas" data-jcanvas></canvas>
             <div class="j-slip" data-jslip><span data-jtext></span><i class="j-caret"></i></div>
             <div class="j-nodes" data-jnodes></div>
             <div class="j-chips" data-jchips></div>
             <div class="j-diff" data-jdiff>
-              <div class="j-panel-head">src/upload.ts <em class="add">+12</em> <em class="del">−3</em></div>
-              <div class="j-dl del"><b>-</b><span>const CHUNK = 10 * MB;</span></div>
-              <div class="j-dl del"><b>-</b><span>for (let i = 0; i &lt; MAX; i++) {</span></div>
-              <div class="j-dl del"><b>-</b><span>  if (!res.ok) continue;</span></div>
+              <div class="j-panel-head">src/upload.ts <em class="add">+12</em> <em class="del">−3</em> <span class="j-badge">98.4% cached</span></div>
+              <div class="j-dl del"><b>−</b><span>const CHUNK = 10 * MB;</span></div>
+              <div class="j-dl del"><b>−</b><span>for (let i = 0; i &lt; MAX; i++) {</span></div>
+              <div class="j-dl del"><b>−</b><span>  if (!res.ok) continue;</span></div>
               <div class="j-dl add"><b>+</b><span data-type="export const DEFAULT_CHUNK = 5 * MB;"></span></div>
               <div class="j-dl add"><b>+</b><span data-type="for (let i = 0; i &lt; MAX &amp;&amp; retryable(err); i++) {"></span></div>
               <div class="j-dl add"><b>+</b><span data-type="  if (res.status === 413) chunk /= 2;"></span></div>
               <div class="j-dl add"><b>+</b><span data-type="  await sleep(backoff(i));"></span></div>
             </div>
             <div class="j-term" data-jterm>
-              <div class="j-panel-head">Terminal</div>
+              <div class="j-panel-head">Terminal <span class="dim">· sandboxed</span></div>
               <div class="j-cmd"><span class="dim">$</span> <span data-type="bun test upload"></span></div>
               <div class="j-dots" data-jdots></div>
               <div class="j-result" data-jresult>14 pass · 0 fail · 2.1s</div>
@@ -101,8 +183,8 @@
                 <span>Ran 1 command</span>
                 <span class="okt" data-jcheck>Checks passed</span>
               </div>
-              <div class="j-ledger-actions"><span>↺ Revert</span><span>⑂ Fork</span><span>▷ Replay</span></div>
-              <p class="j-ledger-end"><span class="m-simple">Done · your turn</span><span class="m-dev">qwen3.8-flash · first token 0.6s · 41 tok/s · 8.2s</span></p>
+              <div class="j-ledger-actions"><span>↺ Revert</span><span>⑂ Fork</span><span>▷ Replay</span><span>✓ Review</span></div>
+              <p class="j-ledger-end"><span class="m-simple">Done · your turn</span><span class="m-dev">qwen3.8-flash · TTFT 0.33s · 98.4% cached · 41 tok/s · 0.20ms read</span></p>
             </div>
           </div>
         </div>
@@ -110,72 +192,333 @@
       </div>
     </section>
 
-    <!-- 2 ─────────────────────────────────────────────────────────── -->
-    <section id="watch" class="chapter" data-chapter="One request">
+    <!-- 3. HEARTH ATELIER WORKSPACE (Interactive App Replica) ─────── -->
+    <section id="workspace" class="chapter" data-chapter="Atelier">
       <header class="chapter-head reveal">
-        <p class="kicker">One request, start to finish</p>
-        <h2 class="title">Everything it does is on the page.</h2>
+        <p class="kicker">Hearth Atelier · Redesigned November 2026</p>
+        <h2 class="title">Obsidian depth. Warm paper.<br>Ten destinations on one spine.</h2>
         <p class="sub">
-          <span class="m-simple">You see what it looked at, what it changed and whether the tests passed. Nothing happens behind a spinner.</span>
-          <span class="m-dev">Tool steps with their cost, the thought in the margin, the answer as it streams, and a ledger that closes every reply: files, commands, checks, blind edits.</span>
+          <span class="m-simple">A calm 56-pixel rail on the left connects your coding chats, your 24-hour Days record, five creative studios, Academy, Models, and Profile. Click the rail inside the window below to explore.</span>
+          <span class="m-dev">No artificial chrome, zero backdrop-filter per frame, hairlines over cards, and Truth to Scale: 1 px per token in Context, 1 square per GB in Memory. Click any icon on the HearthRail below.</span>
         </p>
       </header>
 
-      <div class="app reveal" id="demo" aria-label="A recreation of Hearth's chat page playing one request">
-        <div class="app-bar">
-          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="app-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/></svg> uploads-service <span class="dim">— main · 3</span></span>
-          <span class="app-mode"><b class="m-simple">Simple</b><span class="m-dev dim">Simple</span> <b class="m-dev">Developer</b><span class="m-simple dim">Developer</span></span>
+      <div class="atelier-shell reveal" id="demo" aria-label="Interactive recreation of Hearth Atelier">
+        <!-- 48px Unified Draggable macOS TitleBar -->
+        <div class="atelier-titlebar">
+          <div class="tb-left">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tb-project">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/></svg>
+              <strong>uploads-service</strong>
+              <span class="tb-branch">main</span>
+            </span>
+          </div>
+          <div class="tb-center" data-atelier-view-label>Code · Uploads over 10 MB fail</div>
+          <div class="tb-right">
+            <span class="tb-pill"><i class="dot-ok" aria-hidden="true"></i>Local only</span>
+            <span class="tb-pill tabular">RAM 48.6 / 128 GB</span>
+            <button type="button" class="tb-btn" data-toggle-inspector aria-pressed="true" title="Toggle Workbench Inspector">Inspector</button>
+          </div>
         </div>
-        <div class="app-body">
-          <aside class="app-side" aria-hidden="true">
-            <div class="side-search">Search chats</div>
-            <div class="side-row active"><span>Uploads over 10 MB fail</span><em class="when">now</em><small><span class="m-dev">qwen3.8-flash</span><span class="m-simple">just now</span></small></div>
-            <div class="side-row"><span>Rename config keys</span><em class="tag-warn">Needs approval</em><small><span class="m-dev">qwen3.8-flash</span><span class="m-simple">4m ago</span></small></div>
-            <div class="side-row"><span>Docs pass for the API</span><em class="when">12m</em><small><span class="m-dev">qwen3.8-flash · 3 changed</span><span class="m-simple">12m ago · 3 changed</span></small></div>
-            <div class="side-row"><span>Refactor auth middleware</span><em class="when">1h</em><small><span class="m-dev">qwen3.8-flash · 4 changed</span><span class="m-simple">1h ago · 4 changed</span></small></div>
-          </aside>
-          <div class="app-page">
-            <div class="page-scroll">
-              <div class="leaf chapter-mini">
-                <h3>Uploads over 10 MB fail</h3>
-                <p class="meta" data-demo-meta>Started 2:14 AM · 0 requests</p>
-              </div>
-              <div class="leaf" data-demo-thread></div>
+
+        <div class="atelier-main">
+          <!-- 56px HearthRail Navigation Spine -->
+          <aside class="hearth-rail" aria-label="HearthRail workspace destinations">
+            <div class="rail-group">
+              <button type="button" class="rail-btn is-active" data-rail="code" title="Code (⌘1)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></svg>
+                <span>Code</span>
+                <i class="rail-dot is-live" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="rail-btn" data-rail="days" title="Days (⌘2 / ⌘⇧H)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+                <span>Days</span>
+                <span class="rail-badge" data-rail-needs>2</span>
+              </button>
             </div>
-            <div class="composer">
-              <div class="status" data-demo-status></div>
-              <div class="composer-box">
-                <div class="composer-text" data-demo-composer><span class="ph">Message Hearth</span></div>
-                <div class="composer-row">
-                  <span class="model"><i></i>qwen3.8-flash</span>
-                  <span class="m-dev"><u>Build</u> Plan <span class="dim">Think</span></span>
-                  <span class="m-simple"><u>Do it</u> Plan first</span>
-                  <span class="send" aria-hidden="true">↑</span>
+
+            <div class="rail-group">
+              <button type="button" class="rail-btn" data-rail-studio="pictures" title="Pictures Studio (⌘3)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+                <span>Pictures</span>
+              </button>
+              <button type="button" class="rail-btn" data-rail-studio="music" title="Music Studio (⌘4)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="18" r="3"/><path d="M11 18V5l10-2v11"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>Music</span>
+              </button>
+              <button type="button" class="rail-btn" data-rail-studio="voice" title="Voice &amp; Talk (⌘5)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg>
+                <span>Voice</span>
+              </button>
+              <button type="button" class="rail-btn" data-rail-studio="film" title="Film &amp; Video (⌘6)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3ZM6.2 5.3l3.1 3.9M12.4 3.4l3.1 4M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                <span>Film</span>
+              </button>
+              <button type="button" class="rail-btn" data-rail-studio="rewrite" title="Rewrite Studio (⌘7)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Rewrite</span>
+              </button>
+            </div>
+
+            <div class="rail-group">
+              <button type="button" class="rail-btn" data-rail-studio="academy" title="Hearth Academy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>Academy</span>
+              </button>
+            </div>
+
+            <div class="rail-group rail-bottom">
+              <button type="button" class="rail-btn" data-rail="models" title="Models &amp; Hardware">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                <span>Models</span>
+                <i class="rail-dot is-online" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="rail-btn" data-rail="profile" title="Profile Analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+                <span>Profile</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- VIEW A: CODE WORKSPACE -->
+          <div class="atelier-view is-active" data-view="code">
+            <div class="code-layout" data-code-layout>
+              <!-- Session Navigator -->
+              <aside class="app-side" aria-label="Project sessions">
+                <div class="side-search">Search chats <kbd>⌘⇧F</kbd></div>
+                <div class="side-group-label">Today</div>
+                <div class="side-row active">
+                  <span>Uploads over 10 MB fail</span>
+                  <em class="when">now</em>
+                  <small><span class="m-dev">qwen3.8-flash · 98%</span><span class="m-simple">just now</span></small>
+                </div>
+                <div class="side-row">
+                  <span>Rename config keys</span>
+                  <em class="tag-warn">Approval</em>
+                  <small><span class="m-dev">ollama/qwen3:4b</span><span class="m-simple">4m ago</span></small>
+                </div>
+                <div class="side-row">
+                  <span>API docs &amp; schema check</span>
+                  <em class="when">18m</em>
+                  <small><span class="m-dev">inkling-2-mini · 3 files</span><span class="m-simple">18m ago · 3 changed</span></small>
+                </div>
+                <div class="side-group-label">Worktree</div>
+                <div class="side-row">
+                  <span>Auth middleware refactor</span>
+                  <em class="when">2h</em>
+                  <small><span class="m-dev">wt/auth-v2 · 4 files</span><span class="m-simple">isolated copy · 4 changed</span></small>
+                </div>
+              </aside>
+
+              <!-- Centered Editorial Conversation Stage -->
+              <div class="app-page">
+                <div class="page-scroll">
+                  <div class="leaf chapter-mini">
+                    <h3>Uploads over 10 MB fail</h3>
+                    <p class="meta" data-demo-meta>Started 2:14 AM · 0 requests · local model</p>
+                  </div>
+                  <div class="leaf" data-demo-thread></div>
+                </div>
+
+                <!-- Sculpted Obsidian Composer Dock -->
+                <div class="composer">
+                  <div class="status" data-demo-status></div>
+                  <div class="composer-box">
+                    <div class="composer-text" data-demo-composer><span class="ph">Message Hearth — Enter sends, ⌘↩ queues</span></div>
+                    <div class="composer-row">
+                      <span class="model"><i></i>qwen3.8-flash</span>
+                      <span class="m-dev"><u>Build</u> · Plan · <span class="dim">Think</span> · <span class="dim">Ask</span></span>
+                      <span class="m-simple"><u>Do it</u> · Plan first · Ask me</span>
+                      <span class="send" aria-hidden="true">↑</span>
+                    </div>
+                  </div>
                 </div>
               </div>
+
+              <!-- Unified Workbench Inspector (Changes / Context Map) -->
+              <aside class="inspector" data-inspector aria-label="Workbench inspector">
+                <div class="insp-tabs" role="tablist">
+                  <button type="button" role="tab" aria-selected="true" data-insp-tab="changes">Changes <em>1</em></button>
+                  <button type="button" role="tab" aria-selected="false" data-insp-tab="context">Context</button>
+                  <button type="button" role="tab" aria-selected="false" data-insp-tab="checks">Checks</button>
+                </div>
+
+                <div class="insp-pane is-active" data-insp-pane="changes">
+                  <div class="insp-file-head">
+                    <code>src/upload.ts</code>
+                    <span><em class="add">+12</em> <em class="del">−3</em></span>
+                  </div>
+                  <pre class="insp-diff"><code><span class="dl ctx"> 37 <span class="kw">const</span> chunk = opts.chunk ?? CHUNK;</span>
+<span class="dl del">−38 <span class="kw">for</span> (<span class="kw">let</span> i = <span class="n">0</span>; i &lt; MAX; i++) {</span>
+<span class="dl del">−39   <span class="kw">if</span> (!res.ok) <span class="kw">continue</span>;</span>
+<span class="dl add">+38 <span class="kw">for</span> (<span class="kw">let</span> i = <span class="n">0</span>; i &lt; MAX &amp;&amp; <span class="fn">retry</span>(e); i++) {</span>
+<span class="dl add">+39   <span class="kw">if</span> (res.status === <span class="n">413</span>) chunk /= <span class="n">2</span>;</span>
+<span class="dl add">+40   <span class="kw">await</span> <span class="fn">sleep</span>(<span class="fn">backoff</span>(i));</span>
+<span class="dl ctx"> 41 }</span></code></pre>
+                  <div class="insp-foot">
+                    <span class="insp-note">Byte revision verified · Outside edits protected</span>
+                    <div class="insp-actions">
+                      <button type="button" class="chip" data-insp-revert>↺ Revert hunk</button>
+                      <button type="button" class="chip chip-solid" data-insp-review>Mark reviewed</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="insp-pane" data-insp-pane="context">
+                  <p class="insp-kicker">Truth, to scale · 1 px = 16 tokens</p>
+                  <div class="ctx-map" data-ctx-map aria-label="Context token map"></div>
+                  <div class="ctx-legend">
+                    <span><i class="sw sw-cached"></i>Reused from KV cache (16,630 tok)</span>
+                    <span><i class="sw sw-fresh"></i>New tail processed (190 tok)</span>
+                    <span><i class="sw sw-free"></i>Headroom (48,716 tok)</span>
+                  </div>
+                  <p class="insp-note">Prompt prefix byte-stable · 98.4% cache hit · 196 ms prefill</p>
+                </div>
+
+                <div class="insp-pane" data-insp-pane="checks">
+                  <div class="check-row is-pass">
+                    <span class="check-mark">✓</span>
+                    <div>
+                      <b>bun test upload</b>
+                      <small>14 pass · 0 fail · 2.1s · exit 0</small>
+                    </div>
+                  </div>
+                  <div class="check-row is-pass">
+                    <span class="check-mark">✓</span>
+                    <div>
+                      <b>TypeScript diagnostics</b>
+                      <small>0 errors · warm query 11.0 ms</small>
+                    </div>
+                  </div>
+                  <div class="check-row">
+                    <span class="check-mark dim">○</span>
+                    <div>
+                      <b>Browser check</b>
+                      <small>Not run on this turn</small>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- VIEW B: DAYS (24-HOUR RECORD & DESK) -->
+          <div class="atelier-view" data-view="days">
+            <div class="days-stage">
+              <div class="days-head">
+                <div>
+                  <h3>Today · Saturday, 28 November</h3>
+                  <p class="days-facts tabular">4 chats · 2 film segments · 1 picture · 3h 42m machine work</p>
+                </div>
+                <div class="days-nav">
+                  <button type="button" class="chip" data-day-step="-1">← Yesterday</button>
+                  <button type="button" class="chip chip-solid" data-day-step="0">Today</button>
+                </div>
+              </div>
+
+              <!-- 24-Hour Clock Timeline drawn to scale -->
+              <div class="day-clock-wrap">
+                <div class="day-clock-label">
+                  <span>00:00</span><span>06:00</span><span>12:00</span><span>17:40 · now</span><span>24:00</span>
+                </div>
+                <div class="day-clock-track" data-day-clock></div>
+                <div class="day-clock-legend">
+                  <span><i class="sw sw-code"></i>Code</span>
+                  <span><i class="sw sw-film"></i>Film H3</span>
+                  <span><i class="sw sw-img"></i>Pictures</span>
+                  <span><i class="sw sw-music"></i>Music</span>
+                  <span><i class="sw sw-now"></i>Active now</span>
+                </div>
+              </div>
+
+              <!-- Interactive Desk Columns -->
+              <div class="desk" data-desk>
+                <div class="desk-group" data-group="needs"><h4>Needs you <em></em></h4><ul></ul></div>
+                <div class="desk-group" data-group="working"><h4>Working &amp; Queue <em></em></h4><ul></ul></div>
+                <div class="desk-group" data-group="changed"><h4>Finished today <em></em></h4><ul></ul></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW C: MODELS & SWITCHBOARD -->
+          <div class="atelier-view" data-view="models">
+            <div class="models-stage">
+              <div class="models-stage-head">
+                <div>
+                  <h3>Models &amp; Hardware Switchboard</h3>
+                  <p class="days-facts">Apple M5 Max · 128 GB unified RAM · Cooperative GPU scheduler</p>
+                </div>
+                <button type="button" class="chip" data-models-all-off>Turn off idle models</button>
+              </div>
+              <div class="switchboard" data-switchboard></div>
+              <p class="models-stage-note">Only one heavy GPU workload runs at a time. Stopping Qwen Flash saves its active KV + recurrent state to disk (SHA-256 verified) so your chat resumes without rereading.</p>
+            </div>
+          </div>
+
+          <!-- VIEW D: PROFILE ANALYTICS -->
+          <div class="atelier-view" data-view="profile">
+            <div class="profile-stage">
+              <div class="profile-head">
+                <div>
+                  <h3>Profile · Your Local Work Over Time</h3>
+                  <p class="days-facts">Recorded from actual replies · Copies from forks counted once · No fake cloud pricing</p>
+                </div>
+                <button type="button" class="chip" data-profile-replay>▷ Play history</button>
+              </div>
+              <div class="profile-tiles">
+                <div class="p-tile"><span class="p-k">Replies recorded</span><b class="tabular" data-p-replies>1,428</b></div>
+                <div class="p-tile"><span class="p-k">Tokens processed</span><b class="tabular" data-p-tokens>64.2M</b></div>
+                <div class="p-tile"><span class="p-k">Est. cache saved</span><b class="tabular ok-ink" data-p-cache>94.6%</b></div>
+                <div class="p-tile"><span class="p-k">Active models</span><b class="tabular">6 local</b></div>
+              </div>
+              <div class="profile-dist" aria-label="Model share">
+                <div class="dist-bar">
+                  <span style="width:46%;background:var(--chart-m1)" title="qwen3.8-flash · 46%"></span>
+                  <span style="width:24%;background:var(--chart-m2)" title="ollama/qwen3:4b · 24%"></span>
+                  <span style="width:14%;background:var(--chart-m3)" title="Inkling 2 Mini 26B · 14%"></span>
+                  <span style="width:8%;background:var(--chart-m4)" title="MiniMax H3 · 8%"></span>
+                  <span style="width:5%;background:var(--chart-m5)" title="Qwen Image 2.1 · 5%"></span>
+                  <span style="width:3%;background:var(--chart-m6)" title="ACE-Step / Drama 3 · 3%"></span>
+                </div>
+                <div class="dist-legend">
+                  <span><i style="background:var(--chart-m1)"></i>Qwen3.8-Flash 46%</span>
+                  <span><i style="background:var(--chart-m2)"></i>Qwen3-4B 24%</span>
+                  <span><i style="background:var(--chart-m3)"></i>Inkling 2 Mini 14%</span>
+                  <span><i style="background:var(--chart-m4)"></i>MiniMax H3 8%</span>
+                  <span><i style="background:var(--chart-m5)"></i>Qwen Image 2.1 5%</span>
+                  <span><i style="background:var(--chart-m6)"></i>Music &amp; Voice 3%</span>
+                </div>
+              </div>
+              <div class="profile-cal" data-profile-cal aria-label="12-week activity calendar"></div>
             </div>
           </div>
         </div>
       </div>
+
       <div class="demo-controls reveal">
-        <button type="button" class="btn btn-small" data-demo-play>Play again</button>
-        <span class="hint">Switch <button type="button" class="link" data-toggle-mode>Simple / Developer</button> while it plays — it is the same chat.</span>
+        <button type="button" class="btn btn-small" data-demo-play>Replay turn</button>
+        <span class="hint">
+          Click <strong>Code</strong>, <strong>Days</strong>, <strong>Models</strong>, or <strong>Profile</strong> on the left rail — or toggle <button type="button" class="link" data-toggle-mode>Simple / Developer</button> live.
+        </span>
       </div>
     </section>
 
-    <!-- 3 ─────────────────────────────────────────────────────────── -->
+    <!-- 4. TWO FACES MORPH (Pinned Scroll-Scrubbed) ───────────────── -->
     <section id="faces" class="morph" data-chapter="Two faces">
       <div class="m-sticky">
         <header class="chapter-head m-head">
-          <p class="kicker">Two versions</p>
+          <p class="kicker">Two modes, one truth</p>
           <h2 class="title">One for everyone.<br>One for people who read logs.</h2>
-          <p class="sub">Keep scrolling: the same reply turns from one into the other.</p>
+          <p class="sub">Keep scrolling: the exact same local reply folds smoothly from Developer telemetry into calm Simple prose.</p>
         </header>
         <div class="mo-card" data-morph>
-          <div class="mo-top"><span class="mo-label"><span data-mo-dev>Developer</span><span data-mo-simple>Simple</span></span><span class="mo-switch"><i data-mo-knob></i></span></div>
+          <div class="mo-top">
+            <span class="mo-label"><span data-mo-dev>Developer</span><span data-mo-simple>Simple</span></span>
+            <span class="mo-switch"><i data-mo-knob></i></span>
+          </div>
           <div class="mo-rows" data-mo-rows>
-            <div class="mo-row"><i class="g g-read"></i><b>Read</b><code>src/upload.ts</code><span class="mo-meta">lines 1–120 · 1.4k in · 0.9s</span><i class="ok">✓</i></div>
+            <div class="mo-row"><i class="g g-read"></i><b>Read</b><code>src/upload.ts</code><span class="mo-meta">lines 1–120 · 0.20 ms</span><i class="ok">✓</i></div>
             <div class="mo-row"><i class="g g-search"></i><b>Searched</b><code>"413" in src</code><span class="mo-meta">2 files · 96% cached</span><i class="ok">✓</i></div>
             <div class="mo-row"><i class="g g-edit"></i><b>Edited</b><code>src/upload.ts</code><span class="mo-meta"><em class="add">+12</em> <em class="del">−3</em> · 97% cached</span><i class="ok">✓</i></div>
             <div class="mo-row"><i class="g g-run"></i><b>Ran</b><code>bun test upload</code><span class="mo-meta">2.1s · exit 0</span><i class="ok">✓</i></div>
@@ -186,26 +529,365 @@
             <div class="mo-ledger-dev" data-mo-ldev><span>Changed 1 file <em class="add">+12</em> <em class="del">−3</em></span><span>Ran 1 command</span><span class="okt">Checks passed</span></div>
             <div class="mo-ledger-simple" data-mo-lsimple><span>Changed 1 file</span><span class="chip">Review changes</span><span class="chip">Undo</span></div>
           </div>
-          <div class="mo-end"><span class="mo-metrics" data-mo-metrics>qwen3.8-flash · first token 0.6s · 41 tok/s · 3.0k in · 8.2s</span><span class="mo-done" data-mo-done>Done · your turn</span></div>
+          <div class="mo-end">
+            <span class="mo-metrics" data-mo-metrics>qwen3.8-flash · TTFT 0.33s · 98.4% cached · 41 tok/s · 8.2s</span>
+            <span class="mo-done" data-mo-done>Done · your turn</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4 ─────────────────────────────────────────────────────────── -->
-    <section id="firsts" class="chapter" data-chapter="Firsts">
+    <!-- 5. FIVE LOCAL STUDIOS + HEARTH ACADEMY ────────────────────── -->
+    <section id="studios" class="chapter" data-chapter="Studios">
       <header class="chapter-head reveal">
-        <p class="kicker">New ideas</p>
-        <h2 class="title">Things we hadn't seen another coding agent do.</h2>
-        <p class="sub">Each one is a small, exact drawing of something real. Try them.</p>
+        <p class="kicker">Beyond coding · All local on Apple Silicon</p>
+        <h2 class="title">Five creative studios, and a scientific Academy.</h2>
+        <p class="sub">
+          <span class="m-simple">Each studio lives right on the HearthRail or pops into its own window — sharing your Mac's GPU cooperatively so nothing crashes or fights for memory. Try every one below.</span>
+          <span class="m-dev">Supervised Python MLX and native Metal workers under one MemoryLedger, encrypted range-streaming playback, precomputed waveform peaks, and crash-safe recovery. Interact with each studio below.</span>
+        </p>
       </header>
 
-      <!-- Replay -->
+      <div class="studio-tabs reveal" role="tablist" aria-label="Hearth Creative Studios and Academy">
+        <button type="button" role="tab" aria-selected="true" data-studio-tab="film">
+          <b>Film &amp; Video</b>
+          <small>MiniMax H3 · 33B DiT</small>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-studio-tab="pictures">
+          <b>Pictures</b>
+          <small>Qwen Image 2.1 BF16</small>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-studio-tab="music">
+          <b>Music</b>
+          <small>ACE-Step 1.5 XL</small>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-studio-tab="voice">
+          <b>Voice &amp; Talk</b>
+          <small>Drama 3 · Whisper · 27B</small>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-studio-tab="rewrite">
+          <b>Rewrite</b>
+          <small>Humanizer 12B · Q8</small>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-studio-tab="academy">
+          <b>Academy</b>
+          <small>Book · Labs · Tutor</small>
+        </button>
+      </div>
+
+      <div class="studio-stage reveal">
+        <!-- STUDIO 1: FILM & VIDEO (MiniMax H3 + FilmDirector) -->
+        <div class="studio-panel is-active" data-studio-panel="film">
+          <div class="studio-grid">
+            <div class="studio-info">
+              <div class="studio-badge-row">
+                <span class="pill-tag">MiniMax H3 · MLX a8g32</span>
+                <span class="pill-tag">24 fps · 32 kHz Stereo</span>
+                <span class="pill-tag">FFV1 Lossless</span>
+              </div>
+              <h3>Direct full films with synchronized sound — shot by shot.</h3>
+              <p>
+                <span class="m-simple">Make single video scenes with built-in audio, edit footage, swap characters, or direct multi-shot films where Hearth plans every continuation, checks each take, and joins them seamlessly.</span>
+                <span class="m-dev">33B dense DiT (13B precomputable AdaLN) across FL2VA and Ref2VA partitions. FilmDirector enforces the official prompt contract, pre-render gates every plan, captures lossless FFV1 frames + float32 stereo WAV, and assembles on an exact global frame clock with 8 ms declick joins.</span>
+              </p>
+
+              <div class="wf-pills" aria-label="H3 workflows">
+                <span>T2VA</span><span>First + Last Frame</span><span>Ref2VA (9 imgs · 3 vids · 3 audio)</span><span>Edit Video</span><span>Replace Cast</span><span>Guide Motion</span><span>Continue Shot</span><span>Upscale</span><span>Follow Audio</span><span>Vision Subject Matte</span>
+              </div>
+
+              <div class="gate-list">
+                <div class="gate-title">H3 Pre-Render Gate</div>
+                <div class="gate-item"><i class="ok-ink">✓</i> Frame clock snapped to <code>17n + 5</code> (<code>layoutFilm()</code> owns frame counts)</div>
+                <div class="gate-item"><i class="ok-ink">✓</i> Official prompt sections &amp; retention tags validated before GPU load</div>
+                <div class="gate-item"><i class="ok-ink">✓</i> 70 GiB active-memory guard · Text encoder unloads before DiT denoise</div>
+              </div>
+            </div>
+
+            <div class="studio-interactive">
+              <div class="film-monitor">
+                <canvas class="film-canvas" data-film-canvas width="640" height="300"></canvas>
+                <div class="film-hud">
+                  <span data-film-hud-shot>SHOT 01 · T2VA</span>
+                  <span class="tabular" data-film-hud-tc>00:00:00:00 · 24 fps · 32 kHz</span>
+                </div>
+              </div>
+              <div class="film-timeline" data-film-timeline>
+                <button type="button" class="film-seg is-active" data-shot="0">
+                  <span class="seg-tag">Shot 1 · T2VA</span>
+                  <b>Rain puddle &amp; paper boat</b>
+                  <small>124 frames · 5.17s · FFV1</small>
+                </button>
+                <button type="button" class="film-seg" data-shot="1">
+                  <span class="seg-tag">Shot 2 · Continue (K=22)</span>
+                  <b>Boat drifts under streetlamp</b>
+                  <small>+102 new frames · 8ms declick</small>
+                </button>
+                <button type="button" class="film-seg" data-shot="2">
+                  <span class="seg-tag">Shot 3 · Vision Source-Lock</span>
+                  <b>Matte-locked interior + dusk sky</b>
+                  <small>Byte-identical inside matte</small>
+                </button>
+              </div>
+              <p class="studio-caption" data-film-caption>Click any segment on the production timeline to inspect its conditioning, lossless tail handoff, and audio join.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDIO 2: PICTURES (Qwen Image 2.1 UC & Turbo UC) -->
+        <div class="studio-panel" data-studio-panel="pictures">
+          <div class="studio-grid">
+            <div class="studio-info">
+              <div class="studio-badge-row">
+                <span class="pill-tag">Qwen Image 2.1 UC · BF16</span>
+                <span class="pill-tag">MLX + Native Metal</span>
+                <span class="pill-tag">Up to 10 References</span>
+              </div>
+              <h3>Dense BF16 plates, contact sheets, and reference editing.</h3>
+              <p>
+                <span class="m-simple">Generate high-detail stills or edit with reference photos directly on your Mac. Every render keeps its exact prompt, seed, and settings — and hands straight off to Film as a keyframe.</span>
+                <span class="m-dev">Dense BF16 MLX via MFLUX for text and 1–2 reference edits; native arm64 Metal <code>stable-diffusion.cpp</code> for 3–10 references. Above 2.1 MP switches automatically to 1024 px decode tiles with 512 px overlap. Pinned C seed-noise helper runs 24× faster (387 ms → 16.3 ms).</span>
+              </p>
+              <div class="pic-controls">
+                <div class="pic-ctrl-row">
+                  <label for="pic-steps">Euler steps <strong class="tabular" data-pic-steps-val>32</strong></label>
+                  <input id="pic-steps" type="range" min="4" max="50" value="32" step="2" data-pic-steps>
+                </div>
+                <div class="pic-ctrl-btns">
+                  <button type="button" class="chip chip-solid" data-pic-model="uc">2.1 UC · BF16</button>
+                  <button type="button" class="chip" data-pic-model="turbo">2.1 Turbo UC</button>
+                  <button type="button" class="chip" data-pic-to-film>Use in Film →</button>
+                </div>
+              </div>
+              <p class="studio-caption" data-pic-facts>1536 × 1024 (1.57 MP · full decode) · Euler 32 steps · Seed 42819 · 0 references</p>
+            </div>
+
+            <div class="studio-interactive">
+              <div class="pic-well">
+                <canvas class="pic-canvas" data-pic-canvas width="560" height="360"></canvas>
+                <div class="pic-overlay-badge" data-pic-badge>BF16 · Step 32 / 32</div>
+              </div>
+              <div class="contact-sheet" data-contact-sheet>
+                <button type="button" class="cs-thumb is-active" data-plate="0"><span>01</span><small>Obsidian Study</small></button>
+                <button type="button" class="cs-thumb" data-plate="1"><span>02</span><small>Ember Kiln</small></button>
+                <button type="button" class="cs-thumb" data-plate="2"><span>03</span><small>Rain &amp; Brass</small></button>
+                <button type="button" class="cs-thumb" data-plate="3"><span>04</span><small>Paper Lantern</small></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDIO 3: MUSIC (ACE-Step 1.5 XL SFT + 4B Planner) -->
+        <div class="studio-panel" data-studio-panel="music">
+          <div class="studio-grid">
+            <div class="studio-info">
+              <div class="studio-badge-row">
+                <span class="pill-tag">ACE-Step 1.5 XL SFT</span>
+                <span class="pill-tag">4B MLX Planner</span>
+                <span class="pill-tag">48 kHz Float32 WAV</span>
+              </div>
+              <h3>Compose full stereo tracks with stage-boundary memory handoffs.</h3>
+              <p>
+                <span class="m-simple">Describe a mood, arrangement, or write lyrics up to 8,192 characters. Hearth plans the structure, renders crisp 48 kHz stereo audio, and lets you scrub the waveform immediately.</span>
+                <span class="m-dev">One-shot worker unloads the 4B MLX planner before diffusion, clears MLX + MPS allocators before VAE decode, verifies every output for length/NaNs/silence, and precomputes waveform peaks (230 MB WAV first response: 58.7 ms → 0.042 ms).</span>
+              </p>
+              <div class="stage-handoff">
+                <span class="sh-step is-done"><b>1. 4B Planner</b><small>Unloads after plan</small></span>
+                <span class="sh-arrow">→</span>
+                <span class="sh-step is-done"><b>2. XL SFT DiT</b><small>50 steps · guidance 7</small></span>
+                <span class="sh-arrow">→</span>
+                <span class="sh-step is-done"><b>3. VAE Decode</b><small>48 kHz f32 stereo</small></span>
+              </div>
+            </div>
+
+            <div class="studio-interactive">
+              <div class="music-card">
+                <div class="music-head">
+                  <div>
+                    <b data-music-title>Late Night Hearth — Warm Analog Tape</b>
+                    <small class="tabular">48 kHz stereo · float32 WAV · 92 BPM · D minor · seed 42</small>
+                  </div>
+                  <button type="button" class="btn btn-small btn-solid" data-music-play>▶ Listen (Web Audio)</button>
+                </div>
+                <canvas class="wave-canvas" data-wave-canvas width="560" height="140"></canvas>
+                <div class="music-tracks">
+                  <button type="button" class="chip chip-solid" data-track="0">Warm Analog Tape · 92 BPM</button>
+                  <button type="button" class="chip" data-track="1">Glass Rain Strings · 74 BPM</button>
+                  <button type="button" class="chip" data-track="2">Obsidian Pulse · 118 BPM</button>
+                </div>
+                <p class="studio-caption" data-music-status>Click Listen for a gentle synthesized preview, or click anywhere on the waveform to scrub.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDIO 4: VOICE & TALK (Drama 3 + Whisper + Qwen 27B) -->
+        <div class="studio-panel" data-studio-panel="voice">
+          <div class="studio-grid">
+            <div class="studio-info">
+              <div class="studio-badge-row">
+                <span class="pill-tag">Drama 3 · q8 / fp8</span>
+                <span class="pill-tag">Whisper large-v3-turbo</span>
+                <span class="pill-tag">Qwen 27B Talk</span>
+              </div>
+              <h3>Direct expressive multi-speaker scripts — or talk out loud.</h3>
+              <p>
+                <span class="m-simple">Insert inline emotions like laughs, sighs, whispers, and multiple speakers, clone a voice from a checked clip, or switch to Talk for live voice conversations with custom characters.</span>
+                <span class="m-dev">Drama 3 supports q8 (~1 s/s) and exact fp8 with preflight reference loudness/duration checks. Talk pairs Qwen 27B + Whisper + Drama 3 with 0.10 ms inter-sentence playback gaps, explicit half-duplex Interrupt, and zero persisted transcripts when ended.</span>
+              </p>
+              <div class="voice-mode-toggle">
+                <button type="button" class="chip chip-solid" data-voice-sub="script">Script Director</button>
+                <button type="button" class="chip" data-voice-sub="talk">Live Talk Personas</button>
+              </div>
+            </div>
+
+            <div class="studio-interactive">
+              <!-- Sub-mode A: Script Director -->
+              <div class="voice-sub is-active" data-voice-panel="script">
+                <div class="dir-chips" aria-label="Insert Drama 3 direction">
+                  <button type="button" class="chip" data-dir-insert="[sighs] ">[sighs]</button>
+                  <button type="button" class="chip" data-dir-insert="[laughs] ">[laughs]</button>
+                  <button type="button" class="chip" data-dir-insert="[pause] ">[pause]</button>
+                  <button type="button" class="chip" data-dir-wrap="whisper">&lt;whisper&gt;</button>
+                  <button type="button" class="chip" data-dir-insert="&lt;|speaker:1|&gt; ">Speaker 2</button>
+                </div>
+                <textarea class="voice-script" data-voice-textarea rows="4" aria-label="Voice script editor">[sighs] Every benchmark on this machine is real. &lt;whisper&gt;Nothing leaves localhost.&lt;/whisper&gt; &lt;|speaker:1|&gt; [laughs] Even the sound effects?</textarea>
+                <div class="voice-parsed">
+                  <span class="vp-label">Parsed preview</span>
+                  <p data-voice-preview></p>
+                </div>
+              </div>
+
+              <!-- Sub-mode B: Live Talk -->
+              <div class="voice-sub" data-voice-panel="talk">
+                <div class="talk-personas">
+                  <button type="button" class="chip chip-solid" data-persona="chef">The grumpy chef</button>
+                  <button type="button" class="chip" data-persona="detective">Night-shift detective</button>
+                  <button type="button" class="chip" data-persona="coach">Calm coach</button>
+                </div>
+                <div class="talk-ring-stage">
+                  <div class="talk-ring" data-talk-ring><span></span></div>
+                  <div class="talk-copy">
+                    <b data-talk-name>The grumpy chef</b>
+                    <p data-talk-line>“You rinsed the risotto rice?! Put the wooden spoon down and listen to me.”</p>
+                    <div class="talk-actions">
+                      <button type="button" class="chip chip-solid" data-talk-sim>Speak a line</button>
+                      <button type="button" class="chip" data-talk-stop>Interrupt</button>
+                    </div>
+                  </div>
+                </div>
+                <p class="studio-caption">Half-duplex · 768 ms VAD silence window · When the conversation ends, its transcript is not kept.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDIO 5: REWRITE (Humanizer 12B · Q8_0) -->
+        <div class="studio-panel" data-studio-panel="rewrite">
+          <div class="studio-grid">
+            <div class="studio-info">
+              <div class="studio-badge-row">
+                <span class="pill-tag">Humanizer 12B · Q8_0</span>
+                <span class="pill-tag">2 s Checkpoints</span>
+                <span class="pill-tag">Honest Checks</span>
+              </div>
+              <h3>Draft on the left. Sharper wording on the right.</h3>
+              <p>
+                <span class="m-simple">Tighten prose for clarity and natural rhythm without sending private drafts to the cloud. Closing a window never stops a rewrite, and past rewrites stay saved locally.</span>
+                <span class="m-dev">Server-owned job with BroadcastChannel draft sync across windows, crash recovery checkpoints every 2 s / 200 chars, persistent 0600 history (40 newest), and a checks strip that explicitly distinguishes detected signals from what heuristics cannot verify.</span>
+              </p>
+              <div class="rw-samples">
+                <button type="button" class="chip chip-solid" data-rw-sample="0">Release note</button>
+                <button type="button" class="chip" data-rw-sample="1">Architecture memo</button>
+                <button type="button" class="btn btn-small" data-rw-run>▷ Replay rewrite</button>
+              </div>
+            </div>
+
+            <div class="studio-interactive">
+              <div class="rw-panes">
+                <div class="rw-pane">
+                  <span class="rw-head">Draft</span>
+                  <p data-rw-draft></p>
+                </div>
+                <div class="rw-pane is-out">
+                  <span class="rw-head">Rewrite <em class="ok-ink" data-rw-state>Ready</em></span>
+                  <p data-rw-out></p>
+                </div>
+              </div>
+              <div class="rw-checks">
+                <span class="ok-ink">✓ Meaning preserved (heuristic)</span>
+                <span class="ok-ink">✓ Word count −34%</span>
+                <span class="dim">○ Factual accuracy: not checked</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDIO 6: HEARTH ACADEMY -->
+        <div class="studio-panel" data-studio-panel="academy">
+          <div class="studio-grid">
+            <div class="studio-info">
+              <div class="studio-badge-row">
+                <span class="pill-tag">3-Pane Textbook</span>
+                <span class="pill-tag">Interactive Labs</span>
+                <span class="pill-tag">Local Science Tutor</span>
+              </div>
+              <h3>A built-in scientific textbook, laboratories, and local tutor.</h3>
+              <p>
+                <span class="m-simple">Read structured chapters with clean equations, manipulate live parameter labs to build intuition, and ask Hearth's optional Science Tutor for a gentle hint or full derivation — on Mac or iPhone.</span>
+                <span class="m-dev">Verified local Academy server with KaTeX equation alignment, interactive lab canvases, and a disciplined Tutor prompt that uses only an already-loaded model, distinguishes assumptions from empirical claims, and never fabricates mastery.</span>
+              </p>
+              <div class="tutor-box">
+                <div class="tutor-head">
+                  <span>Local Science Tutor</span>
+                  <span class="dim">Uses loaded model · zero extra load</span>
+                </div>
+                <p class="tutor-msg" data-tutor-msg>Ask why MiniMax H3 uses shift s = 12 for video but s = 3 for audio in rectified flow.</p>
+                <div class="tutor-btns">
+                  <button type="button" class="chip" data-tutor-ask="hint">Give a gradual hint</button>
+                  <button type="button" class="chip chip-solid" data-tutor-ask="full">Explain fully</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-interactive">
+              <div class="academy-lab">
+                <div class="lab-head">
+                  <span>Lab 04 · Rectified Flow Timestep Shift</span>
+                  <code class="lab-eq">t′ = (s · t) / (1 + (s − 1) · t)</code>
+                </div>
+                <svg class="lab-svg" viewBox="0 0 420 200" data-lab-svg aria-label="Interactive rectified flow timestep schedule curve"></svg>
+                <div class="lab-sliders">
+                  <label>
+                    <span class="lab-slider-text">Shift <code>s</code> = <strong class="tabular" data-lab-s-val>12.0</strong> <span class="dim">(H3 Video = 12 · Audio = 3)</span></span>
+                    <input type="range" min="1" max="14" step="0.5" value="12" data-lab-s>
+                  </label>
+                  <label>
+                    <span class="lab-slider-text">Inspect step <code>t</code> = <strong class="tabular" data-lab-t-val>0.40</strong> → <code>t′</code> = <strong class="tabular ember-ink" data-lab-tp-val>0.89</strong></span>
+                    <input type="range" min="0.05" max="0.95" step="0.05" value="0.40" data-lab-t>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HEARTH FIRSTS (Signature Agent Instruments) ────────────── -->
+    <section id="firsts" class="chapter" data-chapter="Firsts">
+      <header class="chapter-head reveal">
+        <p class="kicker">Instruments built from first principles</p>
+        <h2 class="title">Six ideas we hadn't seen another coding agent do.</h2>
+        <p class="sub">Each one is a real, testable instrument in Hearth — built because local models and real repositories deserve better than a black-box spinner.</p>
+      </header>
+
+      <!-- 1. Replay -->
       <article class="first reveal" id="replay">
         <div class="first-copy">
           <h3>Replay</h3>
-          <p><span class="m-simple">Scrub through a finished chat like a film and watch which files it opened and changed, step by step.</span><span class="m-dev">A scrubber over every step of a chat: the transcript as of that step, and a workspace map of files read (outlined) and edited (filled).</span></p>
+          <p><span class="m-simple">Scrub through a finished chat like a film and watch which files it opened and changed, step by step.</span><span class="m-dev">A scrubber over every step of a chat: transcript state at step k alongside a workspace map of files read (outlined) and edited (filled).</span></p>
           <div class="scrub">
-            <button type="button" class="play" data-replay-play aria-label="Play the replay">▶</button>
+            <button type="button" class="play" data-replay-play aria-label="Play replay">▶</button>
             <input type="range" min="0" max="7" value="0" step="1" data-replay-range aria-label="Replay step">
           </div>
           <p class="caption" data-replay-caption aria-live="polite"></p>
@@ -216,24 +898,26 @@
         </div>
       </article>
 
-      <!-- Cache ribbon -->
+      <!-- 2. Cache ribbon -->
       <article class="first reveal" id="cache">
         <div class="first-copy">
           <h3>Cache ribbon</h3>
-          <p><span class="m-simple">Local models are fast when they can reuse what they already read. Hearth shows how much they reused at every step — and says why when they couldn't.</span><span class="m-dev">Per step: prompt tokens and the share the server served from its prompt cache, with the reason it broke — first request, compaction, edited history, tools changed.</span></p>
-          <p class="caption" data-cache-caption aria-live="polite">Point at a step.</p>
+          <p><span class="m-simple">Local models stay fast when they reuse what they already read. Hearth shows how much was reused on every step — and explains why when the cache broke.</span><span class="m-dev">Measured per step: total prompt tokens vs KV-cached prefix (up to 98.4% reused — 56×–75× faster prefill), with explicit break causes: first request, compaction, edited history, tools changed.</span></p>
+          <p class="caption" data-cache-caption aria-live="polite">Point at any bar to inspect the step.</p>
         </div>
         <div class="first-art">
-          <div class="ribbon" data-ribbon role="list" aria-label="Model steps"></div>
-          <p class="legend"><i class="lg-cached"></i> reused from cache <i class="lg-fresh"></i> processed fresh</p>
+          <div class="ribbon-wrap">
+            <div class="ribbon" data-ribbon role="list" aria-label="Model steps"></div>
+          </div>
+          <p class="legend"><i class="lg-cached"></i> reused from KV cache <i class="lg-fresh"></i> processed fresh</p>
         </div>
       </article>
 
-      <!-- Blind edits -->
+      <!-- 3. Blind-edit warning -->
       <article class="first reveal" id="lens">
         <div class="first-copy">
           <h3>Blind-edit warning</h3>
-          <p><span class="m-simple">If the model changes lines it never looked at, Hearth tells you — before you trust the change.</span><span class="m-dev">Every edit is checked against the line ranges the model actually saw this chat (reads, grep hits, attached ranges), shifted through earlier edits.</span></p>
+          <p><span class="m-simple">If the model changes lines it never actually looked at, Hearth flags them before you trust the diff.</span><span class="m-dev">Every edit is checked against the exact line ranges the model saw this session (reads, grep hits, attached excerpts), shifted accurately across earlier edits.</span></p>
           <button type="button" class="btn btn-small" data-lens-toggle aria-pressed="false">Show what it read</button>
           <p class="warn-line"><b>2 edited lines it had not read</b></p>
         </div>
@@ -242,22 +926,22 @@
             <span class="lens-scan" aria-hidden="true"></span>
             <div class="lens-ruler" aria-hidden="true"><span class="seen" style="top:0;height:42%"></span><span class="hit" style="top:31%"></span><span class="hit blind" style="top:78%"></span></div>
             <pre class="diff"><span class="ln seen">  38    const chunk = opts.chunk ?? DEFAULT_CHUNK;</span>
-<span class="ln seen del">- 39    for (let i = 0; i &lt; MAX; i++) {</span>
+<span class="ln seen del">− 39    for (let i = 0; i &lt; MAX; i++) {</span>
 <span class="ln seen add">+ 39    for (let i = 0; i &lt; MAX &amp;&amp; retryable(err); i++) {</span>
 <span class="ln seen">  40      await sleep(backoff(i));</span>
 <span class="ln gap">  ⋯</span>
-<span class="ln blind del">- 88  export const DEFAULT_CHUNK = 10 * MB;</span>
+<span class="ln blind del">− 88  export const DEFAULT_CHUNK = 10 * MB;</span>
 <span class="ln blind add">+ 88  export const DEFAULT_CHUNK = 5 * MB;</span>
 <span class="ln blind-note">    Edited without reading these lines first</span></pre>
           </div>
         </div>
       </article>
 
-      <!-- Try in a copy -->
+      <!-- 4. Try in a copy first -->
       <article class="first reveal" id="copy">
         <div class="first-copy">
           <h3>Try in a copy first</h3>
-          <p><span class="m-simple">Not sure about a command? Run it in an instant throwaway copy of your project and see what it would change. Then decide.</span><span class="m-dev">A pending command runs in a copy-on-write clone under a deny-by-default sandbox (no network, no other apps, writes only in the clone), verified on the host before it is ever enabled.</span></p>
+          <p><span class="m-simple">Unsure what a shell command will do? Run it in an instant sealed copy of your project, see the exact changed files, and then decide.</span><span class="m-dev">Clones via copy-on-write into a host-verified deny-by-default macOS sandbox (no network, no other apps, writes trapped inside the clone) and compares real file contents before you ever click Allow.</span></p>
         </div>
         <div class="first-art">
           <div class="copy-stage" data-copy-stage aria-hidden="true">
@@ -271,19 +955,19 @@
             <div class="approval-actions">
               <button type="button" class="chip" data-copy-try>⧉ Try in a copy first</button>
               <span class="spacer"></span>
-              <button type="button" class="chip" data-copy-deny>Deny</button>
-              <button type="button" class="chip chip-solid" data-copy-allow>Allow</button>
+              <button type="button" class="chip" data-copy-deny>Deny <kbd>N</kbd></button>
+              <button type="button" class="chip chip-solid" data-copy-allow>Allow <kbd>Y</kbd></button>
             </div>
             <ol class="copy-log" data-copy-log aria-live="polite"></ol>
           </div>
         </div>
       </article>
 
-      <!-- Chat blame -->
+      <!-- 5. Chat blame -->
       <article class="first reveal" id="blame">
         <div class="first-copy">
           <h3>Chat blame</h3>
-          <p><span class="m-simple">In the editor, a thin mark sits beside every line Hearth wrote in this chat. Point at it to see which request wrote it; click to jump there.</span><span class="m-dev">Line origins are replayed from every recorded edit diff (a command that touched the file resets them), and a line is claimed only while its text is still what the edit wrote.</span></p>
+          <p><span class="m-simple">In the built-in editor, a subtle mark sits beside every line Hearth wrote in this chat. Hover to see which request wrote it; click to jump straight there.</span><span class="m-dev">Line provenance replays every recorded edit diff (resetting cleanly if an external command touched the file) and only claims a line while its exact bytes still match.</span></p>
           <p class="caption" data-blame-caption aria-live="polite">Point at a marked line.</p>
         </div>
         <div class="first-art">
@@ -294,92 +978,411 @@
           <div class="blame-reply" data-blame-reply hidden></div>
         </div>
       </article>
+
+      <!-- 6. NEW: Flash Context Hibernation -->
+      <article class="first reveal" id="hibernation">
+        <div class="first-copy">
+          <h3>Flash context hibernation</h3>
+          <p><span class="m-simple">Need your GPU for a video or image render in the middle of a long coding chat? Stop the chat model — Hearth saves its entire working memory to disk and restores it when you return.</span><span class="m-dev">Custom <code>llama.cpp</code> slot hibernation (<code>--slot-save-path</code>) atomically checkpoints native KV + recurrent state with SHA-256 verification and model/context binding, letting one 128 GB Mac alternate between a 102+ GB LLM and a 37.3 GB MiniMax H3 DiT without cold-rereading 60k tokens.</span></p>
+          <div class="hib-btns">
+            <button type="button" class="chip chip-solid" data-hib-step="0">1. Coding (Flash loaded)</button>
+            <button type="button" class="chip" data-hib-step="1">2. Hibernate → Render H3</button>
+            <button type="button" class="chip" data-hib-step="2">3. Restore Chat</button>
+          </div>
+        </div>
+        <div class="first-art">
+          <div class="hib-card" data-hib-card>
+            <div class="hib-row-head">
+              <span data-hib-title>Active Chat · 58,400 tokens in KV cache</span>
+              <span class="tabular ember-ink" data-hib-ram>102.4 / 128 GB GPU</span>
+            </div>
+            <div class="hib-bars">
+              <div class="hib-bar-track">
+                <div class="hib-seg is-flash" data-hib-flash style="width:80%">Qwen3.8-Flash</div>
+                <div class="hib-seg is-h3" data-hib-h3 style="width:0%">MiniMax H3 DiT</div>
+                <div class="hib-seg is-sys" style="width:11%">macOS</div>
+              </div>
+              <div class="hib-disk" data-hib-disk>
+                <span class="hib-disk-icon">⛁</span>
+                <span data-hib-disk-text>Slot live in unified RAM · No disk snapshot active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <!-- 5 ─────────────────────────────────────────────────────────── -->
-    <section id="desk" class="chapter" data-chapter="The Desk">
+    <!-- 7. BUILT FOR APPLE SILICON (RAM Fit Simulator & Hub) ──────── -->
+    <section id="silicon" class="chapter" data-chapter="Silicon">
       <header class="chapter-head reveal">
-        <p class="kicker">The Desk · ⌘⇧H</p>
-        <h2 class="title">Every chat, sorted by what needs you.</h2>
-        <p class="sub">One clear action per chat. Press one.</p>
+        <p class="kicker">Built for Apple Silicon · Hugging Face Hub</p>
+        <h2 class="title">See if a model fits your Mac — before downloading a byte.</h2>
+        <p class="sub">
+          <span class="m-simple">Browse Hugging Face models right inside Hearth. Pick your Mac's memory, choose a model and context size below, and see every gigabyte drawn to scale — 1 square equals 1 GB.</span>
+          <span class="m-dev">Live Hugging Face Hub discovery, dynamic quality-aware context sizing up to 1M tokens, 1-click <code>llama.cpp</code> updater, DSpark speculative decoding, and an honest unified-memory admission ledger against your Mac's GPU wired ceiling.</span>
+        </p>
       </header>
-      <div class="desk reveal" data-desk>
-        <div class="desk-group" data-group="needs"><h4>Needs you <em></em></h4><ul></ul></div>
-        <div class="desk-group" data-group="working"><h4>Working <em></em></h4><ul></ul></div>
-        <div class="desk-group" data-group="changed"><h4>Changed files <em></em></h4><ul></ul></div>
+
+      <div class="ram-sim reveal" data-ram-sim>
+        <div class="ram-sim-controls">
+          <div class="ram-ctrl-group">
+            <span class="ram-label">Mac Unified Memory</span>
+            <div class="ram-pills" data-sim-macs>
+              <button type="button" class="chip" data-mac="32">32 GB</button>
+              <button type="button" class="chip" data-mac="64">64 GB</button>
+              <button type="button" class="chip chip-solid" data-mac="128">128 GB M5 Max</button>
+              <button type="button" class="chip" data-mac="192">192 GB Ultra</button>
+            </div>
+          </div>
+
+          <div class="ram-ctrl-group">
+            <span class="ram-label">Local Model</span>
+            <div class="ram-pills" data-sim-models>
+              <button type="button" class="chip" data-model="qwen4b">Qwen3 4B · Q4_K_M</button>
+              <button type="button" class="chip chip-solid" data-model="inkling26b">Inkling 2 Mini 26B · Q6_K</button>
+              <button type="button" class="chip" data-model="h3">MiniMax H3 Video · a8g32</button>
+              <button type="button" class="chip" data-model="flash">Qwen3.8 Flash · Q5_K_M</button>
+            </div>
+          </div>
+
+          <div class="ram-ctrl-group">
+            <span class="ram-label">Context Window</span>
+            <div class="ram-pills" data-sim-ctx>
+              <button type="button" class="chip" data-ctx="8192">8K</button>
+              <button type="button" class="chip" data-ctx="32768">32K</button>
+              <button type="button" class="chip" data-ctx="65536">64K</button>
+              <button type="button" class="chip chip-solid" data-ctx="131072">128K</button>
+              <button type="button" class="chip" data-ctx="262144">256K</button>
+              <button type="button" class="chip" data-ctx="1048576">1M</button>
+            </div>
+          </div>
+
+          <div class="ram-toggles">
+            <label class="ram-check"><input type="checkbox" checked data-sim-mmproj> Include vision projector (mmproj)</label>
+            <label class="ram-check"><input type="checkbox" data-sim-resident> Another 18 GB model already loaded</label>
+          </div>
+        </div>
+
+        <div class="ram-sim-readout">
+          <div class="ram-verdict-row">
+            <span class="ram-verdict" data-sim-verdict>Fits comfortably</span>
+            <span class="ram-totals tabular" data-sim-totals>32.4 GB needed · 96.0 GB GPU wired ceiling</span>
+          </div>
+          <p class="ram-detail" data-sim-detail></p>
+
+          <!-- Stacked Bar with GPU Wired Ceiling Marker -->
+          <div class="fit-track-wrap">
+            <div class="fit-track" data-sim-track></div>
+            <div class="fit-limit-line" data-sim-limit><span>GPU wired limit</span></div>
+          </div>
+
+          <!-- 1 Square = 1 GB True-Scale Matrix -->
+          <div class="gb-matrix-head">
+            <span>Truth, to scale · 1 square = 1 GB unified RAM</span>
+            <span class="tabular" data-sim-scale>128 squares</span>
+          </div>
+          <div class="gb-matrix" data-sim-grid aria-label="Unified memory map, one square per gigabyte"></div>
+
+          <div class="fit-legend">
+            <span><i class="sw sw-sys"></i>macOS wired</span>
+            <span><i class="sw sw-res"></i>Resident model</span>
+            <span><i class="sw sw-w"></i>Weights + vision</span>
+            <span><i class="sw sw-kv"></i>KV cache</span>
+            <span><i class="sw sw-ov"></i>Metal overhead</span>
+            <span><i class="sw sw-over"></i>Over GPU limit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trio reveal">
+        <div class="card">
+          <h3>Every local runtime</h3>
+          <p>Auto-discovers llama.cpp, Ollama, MLX, LM Studio, DSpark draft pairs, and any OpenAI-compatible server — with 1-click <code>llama.cpp</code> updates.</p>
+          <p class="fine m-dev">Native tool-call probing · Emulated protocol fallback · Model power switches</p>
+        </div>
+        <div class="card">
+          <h3>Dynamic context sizing</h3>
+          <p>Calculates recommended and max-safe context windows per quantization against your exact Mac, and restarts GGUF servers live when you resize.</p>
+          <p class="fine m-dev">HUB_CONTEXT_PRESETS up to 1M · KV cache from architecture config</p>
+        </div>
+        <div class="card">
+          <h3>Zero-conflict GPU ledger</h3>
+          <p>One cooperative memory ledger guards chats, Qwen Image, MiniMax H3, ACE-Step Music, and Voice — preventing OOM panics before a render begins.</p>
+          <p class="fine m-dev">70 GiB H3 guard · Film holds · Instant idle-model turnoff</p>
+        </div>
       </div>
     </section>
 
-    <!-- 6 ─────────────────────────────────────────────────────────── -->
+    <!-- 8. HEARTH FOR IPHONE & ENCRYPTED PRIVACY ──────────────────── -->
+    <section id="iphone" class="chapter" data-chapter="iPhone &amp; Privacy">
+      <header class="chapter-head reveal">
+        <p class="kicker">Your Mac in your pocket · Zero cloud relay</p>
+        <h2 class="title">Native iPhone companion over Tailscale. Encrypted end to end.</h2>
+        <p class="sub">
+          <span class="m-simple">Step away from your desk and keep going: read chats, approve waiting commands, switch local models, browse studio renders, or read Academy chapters from your iPhone — straight to your Mac over private Tailscale.</span>
+          <span class="m-dev">Native SwiftUI iOS app bound strictly to your Mac's Tailscale interface (never LAN or public internet), paired via 5-minute single-use QR tokens stored in iOS Keychain, alongside Hearth's AES-GCM + HMAC desktop sidecar transport.</span>
+        </p>
+      </header>
+
+      <div class="iphone-grid reveal">
+        <!-- Interactive iPhone Frame -->
+        <div class="iphone-col">
+          <div class="iphone-frame" aria-label="Interactive Hearth for iPhone preview">
+            <div class="iphone-notch" aria-hidden="true"></div>
+            <div class="iphone-status">
+              <span class="tabular">17:42</span>
+              <span>Tailscale · M5 Max</span>
+            </div>
+
+            <div class="iphone-body">
+              <div class="ios-screen is-active" data-ios-pane="approvals">
+                <div class="ios-head"><b>Waiting on Mac</b><span class="ios-pill" data-ios-badge>1 pending</span></div>
+                <div class="ios-card" data-ios-approval-card>
+                  <div class="ios-card-top">
+                    <span class="ios-dot-warn"></span>
+                    <strong>Rename config keys</strong>
+                  </div>
+                  <code class="ios-cmd">mv config/*.json config/legacy/</code>
+                  <p class="ios-note">uploads-service · Medium risk · Undo snapshot ready</p>
+                  <div class="ios-btns">
+                    <button type="button" class="ios-btn" data-ios-decide="deny">Deny</button>
+                    <button type="button" class="ios-btn is-solid" data-ios-decide="allow">Allow on Mac</button>
+                  </div>
+                </div>
+                <div class="ios-card is-quiet">
+                  <div class="ios-card-top"><span class="ios-dot-ok"></span><strong>H3 Film · Shot 2</strong></div>
+                  <p class="ios-note">Rendering on M5 Max · 24/40 steps · 38.1 GB active</p>
+                </div>
+              </div>
+
+              <div class="ios-screen" data-ios-pane="models">
+                <div class="ios-head"><b>Mac Models</b><span class="dim">Remote control</span></div>
+                <div class="ios-row">
+                  <div><b>qwen3.8-flash</b><small>Hibernated · 58k KV saved</small></div>
+                  <button type="button" class="chip" data-ios-model-toggle="flash">Start</button>
+                </div>
+                <div class="ios-row">
+                  <div><b>ollama/qwen3:4b</b><small>Loaded · 2.5 GB</small></div>
+                  <button type="button" class="chip chip-solid" data-ios-model-toggle="qwen4b">Active</button>
+                </div>
+                <div class="ios-row">
+                  <div><b>Inkling 2 Mini · DSpark</b><small>Installed · 24.1 GB</small></div>
+                  <button type="button" class="chip" data-ios-model-toggle="inkling">Start</button>
+                </div>
+              </div>
+
+              <div class="ios-screen" data-ios-pane="pair">
+                <div class="ios-head"><b>Pair Device</b><span class="dim">Keychain token</span></div>
+                <div class="ios-qr-box">
+                  <svg class="ios-qr" viewBox="0 0 11 11" data-ios-qr aria-hidden="true"></svg>
+                  <p class="ios-note" data-ios-qr-note>One-time code · expires in 04:58 · Mac stores SHA-256 hash only. Manual entry fallback if camera unavailable.</p>
+                  <button type="button" class="chip" data-ios-regen>Rotate code</button>
+                </div>
+              </div>
+            </div>
+
+            <nav class="ios-tabbar" aria-label="iPhone companion views">
+              <button type="button" class="is-active" data-ios-tab="approvals">Desk</button>
+              <button type="button" data-ios-tab="models">Models</button>
+              <button type="button" data-ios-tab="pair">Pair QR</button>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Encrypted Local Architecture -->
+        <div class="sec-col">
+          <div class="sec-stack">
+            <div class="sec-node">
+              <div class="sec-tag">01 · Desktop Shell</div>
+              <h4>Tauri v2 + React 19 · Signed arm64 App</h4>
+              <p>Stable Apple code-signing identity preserves macOS folder permissions across updates. Challenges the sidecar via HMAC on every health check before sending a single prompt.</p>
+            </div>
+            <div class="sec-link-line"><span>AES-GCM Encrypted Transport · <code>~/.hearth/client-secret</code> (0600)</span></div>
+            <div class="sec-node">
+              <div class="sec-tag">02 · Local Sidecar</div>
+              <h4>Compiled Bun Sidecar on <code>127.0.0.1:7317</code></h4>
+              <p>Requests, uploads, SSE streams, terminal PTYs, and revisioned fMP4 video ranges travel encrypted. Sandboxed shell tools cannot read the client secret or fetch Hearth's own port.</p>
+            </div>
+            <div class="sec-link-line"><span>Local-Only Network Policy · macOS Sandbox · Connection Audit Log</span></div>
+            <div class="sec-node">
+              <div class="sec-tag">03 · Isolated Execution &amp; Remote Access</div>
+              <h4>Zero Cloud Relay. Full Local Provenance.</h4>
+              <p>Shell &amp; terminal processes inherit a macOS network sandbox when offline. iPhone traffic binds exclusively to Tailscale addresses with revocable per-device Keychain tokens. Backups keep conversations, memory, and undo snapshots locally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HANDS ON THE KEYS ──────────────────────────────────────── -->
     <section id="keys" class="chapter" data-chapter="Keyboard">
       <header class="chapter-head reveal">
         <p class="kicker">Hands on the keys</p>
-        <h2 class="title">Everything has a key.</h2>
-        <p class="sub" data-keys-sub>Press them here. <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd> really switches this page.</p>
+        <h2 class="title">Every destination, every approval, one keystroke away.</h2>
+        <p class="sub" data-keys-sub>Press them right now on this page. <kbd>⌘K</kbd> opens the palette, <kbd>⌘⇧M</kbd> switches modes, and <kbd>⌘⇧L</kbd> switches Obsidian / Paper.</p>
       </header>
       <div class="keys reveal" data-keys>
-        <div class="key" data-key="k"><span class="caps"><kbd>⌘</kbd><kbd>K</kbd></span><b>Command palette</b><small>Most-used actions first</small></div>
-        <div class="key" data-key="f"><span class="caps"><kbd>⌘</kbd><kbd>F</kbd></span><b>Find in this chat</b><small>Highlights in place, “1 of 12”</small></div>
-        <div class="key" data-key="/"><span class="caps"><kbd>⌘</kbd><kbd>/</kbd></span><b>All shortcuts</b><small>One sheet</small></div>
-        <div class="key" data-key="H"><span class="caps"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>H</kbd></span><b>The Desk</b><small>What needs you</small></div>
-        <div class="key" data-key="M"><span class="caps"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span><b>Simple / Developer</b><small>Try it now</small></div>
-        <div class="key" data-key="."><span class="caps"><kbd>⌘</kbd><kbd>.</kbd> <span class="or">or</span> <kbd>Esc</kbd></span><b>Stop the reply</b><small>From anywhere on the page</small></div>
+        <div class="key" data-key="k"><span class="caps"><kbd>⌘</kbd><kbd>K</kbd></span><b>Command palette</b><small>Try it — jump anywhere here</small></div>
+        <div class="key" data-key="M"><span class="caps"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span><b>Simple / Developer</b><small>Try it — switches this page</small></div>
+        <div class="key" data-key="L"><span class="caps"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd></span><b>Obsidian / Paper</b><small>Try it — switches theme</small></div>
+        <div class="key" data-key="H"><span class="caps"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>H</kbd></span><b>Days &amp; Desk</b><small>Jumps to your 24h record</small></div>
+        <div class="key" data-key="1"><span class="caps"><kbd>⌘</kbd><kbd>1</kbd>–<kbd>⌘</kbd><kbd>7</kbd></span><b>Rail destinations</b><small>Code, Days &amp; five Studios</small></div>
+        <div class="key" data-key="y"><span class="caps"><kbd>Y</kbd> <span class="or">/</span> <kbd>N</kbd></span><b>Allow or Deny</b><small>Answer waiting tool prompts</small></div>
+        <div class="key" data-key="f"><span class="caps"><kbd>⌘</kbd><kbd>F</kbd></span><b>Find in chat</b><small>Highlights in place, “1 of 12”</small></div>
+        <div class="key" data-key="."><span class="caps"><kbd>⌘</kbd><kbd>.</kbd> <span class="or">or</span> <kbd>Esc</kbd></span><b>Stop in 3 ms</b><small>Zero answer characters lost</small></div>
+        <div class="key" data-key="/"><span class="caps"><kbd>⌘</kbd><kbd>/</kbd></span><b>All shortcuts</b><small>Complete reference sheet</small></div>
       </div>
     </section>
 
-    <!-- 7 ─────────────────────────────────────────────────────────── -->
-    <section id="local" class="chapter" data-chapter="Local">
+    <!-- 10. MEASURED, NOT CLAIMED (November 2026 Engineering Proof) ── -->
+    <section id="numbers" class="chapter" data-chapter="Measured">
       <header class="chapter-head reveal">
-        <p class="kicker">On your machine</p>
-        <h2 class="title">Your models. Your files. Your rules.</h2>
+        <p class="kicker">Truth, to scale · Measured on M5 Max (128 GB)</p>
+        <h2 class="title">Measured in paired runs.<br>Never invented.</h2>
+        <p class="sub">Every number below comes directly from Hearth's paired benchmarks, packaged WKWebView telemetry, and disposable local macOS CI VMs — including the places where competitors are still faster.</p>
       </header>
-      <div class="trio reveal">
-        <div class="card">
-          <h3>Your models</h3>
-          <p>llama.cpp, Ollama and LM Studio on your Mac. Hearth keeps the prompt stable so the cache does the work.</p>
-          <p class="fine m-dev">Stable prompt prefix · cache-break detection · request records per step</p>
-        </div>
-        <div class="card">
-          <h3>Your files</h3>
-          <p>Every edit is snapshotted. Revert a whole reply, one file, or one hunk — and edits you made yourself are never overwritten.</p>
-          <p class="fine m-dev">Hunk fingerprints · rewind restores files · worktree chats</p>
-        </div>
-        <div class="card">
-          <h3>Your rules</h3>
-          <p>Ask before every command, or give full access. Plan mode only reads. Tool servers ask by name.</p>
-          <p class="fine m-dev">Permission prompts · MCP over stdio · deny-by-default preview sandbox</p>
+
+      <div class="num-tabs reveal" role="tablist" aria-label="Measurement categories">
+        <button type="button" role="tab" aria-selected="true" data-num-tab="latency">Latency Breakthroughs</button>
+        <button type="button" role="tab" aria-selected="false" data-num-tab="bench">Honest Head-to-Head</button>
+        <button type="button" role="tab" aria-selected="false" data-num-tab="growth">Oct → Nov Evolution</button>
+      </div>
+
+      <!-- TAB 1: LATENCY BREAKTHROUGHS -->
+      <div class="num-panel is-active reveal" data-num-panel="latency">
+        <div class="lat-grid" data-latency-bars></div>
+        <p class="bench-footnote">Paired alternating runs on Apple M5 Max (128 GB RAM, Bun 1.3.14), documented in <code>docs/latency-efficiency.md</code> and <code>docs/chat-everyday-flow-2026-11-25.md</code>.</p>
+      </div>
+
+      <!-- TAB 2: HONEST HEAD-TO-HEAD BENCHMARK -->
+      <div class="num-panel" data-num-panel="bench">
+        <div class="bench-card">
+          <div class="bench-card-head">
+            <div>
+              <b>Pre-registered Held-Out Benchmark (Oct 30, 2026)</b>
+              <small>Same local Qwen3.8-Flash Q5_K_M · Neutral pass-through proxy · Identical sampling · 3 reps per task</small>
+            </div>
+            <span class="pill-tag">Radical honesty</span>
+          </div>
+          <div class="bench-table-wrap">
+            <table class="bench-table tabular">
+              <thead>
+                <tr>
+                  <th>Harness</th>
+                  <th>Pass rate</th>
+                  <th>Prompt cache</th>
+                  <th>Peak RSS</th>
+                  <th>Unintended edits</th>
+                  <th>Median wall</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-hearth">
+                  <td><strong>Hearth</strong> <small>(final)</small></td>
+                  <td><b class="ok-ink">88%</b> (21/24)</td>
+                  <td><b>97%</b></td>
+                  <td><b>209 MiB</b></td>
+                  <td class="ok-ink"><b>0</b></td>
+                  <td>46.6 s</td>
+                </tr>
+                <tr>
+                  <td>OpenCode 1.18.32</td>
+                  <td>86% (18/21)</td>
+                  <td>97%</td>
+                  <td>751 MiB</td>
+                  <td>0</td>
+                  <td><b>26.1 s</b></td>
+                </tr>
+                <tr>
+                  <td>Pi 0.87.1</td>
+                  <td>86% (18/21)</td>
+                  <td>92%</td>
+                  <td>150 MiB</td>
+                  <td class="fail-ink">3</td>
+                  <td><b>22.7 s</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="bench-footnote">
+            <strong>What we report openly:</strong> On the 7 shared short held-out tasks, OpenCode and Pi finished faster at equal pass rates. Hearth kept <strong>3.6× lower peak RSS</strong> than OpenCode, <strong>0 timeouts</strong>, <strong>0 unintended file changes</strong>, <strong>97% cache reuse</strong>, and is the only arm supporting cross-session <code>memory-reuse</code> (3/3) and crash <code>resume-after-restart</code>.
+          </p>
         </div>
       </div>
-      <p class="create reveal">And a <b>Create</b> menu for video, music and images — on the same machine.</p>
-    </section>
 
-    <!-- 8 ─────────────────────────────────────────────────────────── -->
-    <section id="numbers" class="chapter" data-chapter="Numbers">
-      <header class="chapter-head reveal">
-        <p class="kicker">Measured, not claimed</p>
-        <h2 class="title">One night, scored before and after.</h2>
-        <p class="sub">A fixed scorecard: 40 features, 11 failure scenarios, accessibility and keyboard checks, speed, and blind design judges who didn't know which build was which.</p>
-      </header>
-      <div class="scores reveal" data-scores></div>
+      <!-- TAB 3: OCT -> NOV EVOLUTION -->
+      <div class="num-panel" data-num-panel="growth">
+        <div class="evo-compare">
+          <div class="evo-col">
+            <span class="evo-date">October 11, 2026</span>
+            <h4>The First Night</h4>
+            <ul>
+              <li>1 workspace (Code chat)</li>
+              <li>Dark-only "One Ember" layout</li>
+              <li>248 commits · 1,780 tests</li>
+              <li>26.1 MB desktop bundle</li>
+              <li>Mac desktop only</li>
+            </ul>
+          </div>
+          <div class="evo-arrow" aria-hidden="true">→</div>
+          <div class="evo-col is-now">
+            <span class="evo-date">November 28, 2026</span>
+            <h4>Hearth Atelier</h4>
+            <ul>
+              <li><strong>10 workspaces:</strong> Code, Days, 5 Studios, Academy, Models, Profile</li>
+              <li>Obsidian &amp; Warm Paper themes + High Contrast</li>
+              <li><strong>858 commits</strong> (+610) · <strong>4,702 tests</strong> across 602 files</li>
+              <li><strong>16.6 MB</strong> desktop bundle (−36.5%) · 0.20 ms reads</li>
+              <li>Native SwiftUI <strong>iPhone companion</strong> over Tailscale</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Odometer + Headline Facts -->
       <div class="total reveal">
-        <div><span class="from">7.86</span><span class="arrow">→</span><span class="to" data-count-to="9.54" data-count-from="7.86">9.54</span></div>
-        <p>overall, out of 10</p>
+        <div>
+          <span class="from">1,780</span><span class="arrow">→</span><span class="to" data-count-to="4702" data-count-from="1780">4702</span>
+        </div>
+        <p>automated tests passing (4,333 TypeScript + 369 Python) in disposable macOS CI VMs</p>
       </div>
+
       <ul class="facts reveal">
-        <li><b>40 / 40</b> features working <small>was 22</small></li>
-        <li><b>0</b> accessibility problems <small>was 13</small></li>
-        <li><b>1,480 + 300</b> tests passing <small>0 failing</small></li>
-        <li><b>Same speed</b> <small>startup ~0.17 s</small></li>
+        <li><b class="tabular">858</b> commits in repo <small>+610 since Oct 11</small></li>
+        <li><b class="tabular">0.20 ms</b> project file read <small>125× faster than baseline</small></li>
+        <li><b class="tabular">3.0 ms</b> Stop feedback <small>0 answer chars lost</small></li>
+        <li><b class="tabular">−36.5%</b> desktop bundle <small>26.1 MB → 16.6 MB</small></li>
       </ul>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="foot">
-    <div class="foot-hearth" aria-hidden="true"><canvas class="flame" data-flame-foot width="200" height="200"></canvas><svg viewBox="0 0 24 24"><path class="arch" d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/></svg></div>
+    <div class="foot-hearth" aria-hidden="true">
+      <canvas class="flame" data-flame-foot width="220" height="220"></canvas>
+      <svg viewBox="0 0 24 24"><path class="arch" d="M3 21V11a9 9 0 0 1 18 0v10h-4V11a5 5 0 0 0-10 0v10Z"/></svg>
+    </div>
     <p class="foot-big">Keep the fire going.</p>
-    <p class="foot-line">Hearth — a personal build for macOS on Apple Silicon.</p>
-    <p class="foot-fine">The overnight release was built by Claude (Opus 5.5) and GPT‑6.1 Sol, tested with a synthetic model and synthetic chats only.</p>
+    <p class="foot-line">Hearth Atelier — built for macOS on Apple Silicon &amp; iPhone over Tailscale.</p>
+    <p class="foot-fine">Every figure on this page is measured from the repository — never invented, never extrapolated, never sent to a cloud.</p>
+    <div class="foot-actions">
+      <button type="button" class="btn btn-small" data-open-palette>Open ⌘K palette</button>
+      <button type="button" class="btn btn-small" data-toggle-theme>Switch Obsidian / Paper</button>
+      <a class="btn btn-small" href="#hero">Back to top ↑</a>
+    </div>
   </footer>
+
+  <!-- Interactive Command Palette Modal (⌘K) -->
+  <div class="palette-backdrop" data-palette hidden>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input-row">
+        <span class="palette-icon" aria-hidden="true">⌘</span>
+        <input type="text" class="palette-input" data-palette-input placeholder="Jump to a section, studio, theme, or mode…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" data-palette-list role="listbox"></ul>
+    </div>
+  </div>
 
   <script src="motion.js" defer></script>
   <script src="app.js" defer></script>
