@@ -288,8 +288,8 @@ h1 span{color:#c8c8ce;background:linear-gradient(110deg,#fbfbfb,#a2a3ac);backgro
 .layer-list span{font-size:clamp(21px,1.9vw,42px);font-weight:490;letter-spacing:-.043em}
 .layer-list em{display:block;font:400 clamp(13px,1vw,18px) Inter,sans-serif;letter-spacing:-.012em;margin-top:2px;color:var(--secondary)}
 .layer-list svg{margin-left:auto;transition:.25s}
-.layer-list a:is(:hover,:focus-visible) small,.layer-list a:is(:hover,:focus-visible) svg{color:var(--peach)}
-.layer-list a:is(:hover,:focus-visible) svg{translate:5px 0}
+.layer-list a:is(.highlight,:focus-visible) small,.layer-list a:is(.highlight,:focus-visible) svg{color:var(--peach)}
+.layer-list a:is(.highlight,:focus-visible) svg{translate:5px 0}
 .hero-copy>*{animation:rise .8s var(--ease) backwards}
 .hero-copy h1{animation-delay:.06s}.hero-copy .lead{animation-delay:.15s}.hero-copy .actions{animation-delay:.21s}
 #workspace .wrap{width:min(84%,1250px);padding-block:clamp(62px,8.6svh,125px)}
@@ -377,7 +377,8 @@ footer .brand{font-size:24px}
 }
 body.paused .wave i{animation-play-state:paused!important}
 
-.hero-copy,.layers{transition:opacity .32s ease}
+.hero-copy,.layers{transition:opacity .24s ease-out .15s}
+.hero-copy[inert],.layers[inert]{transition:opacity .14s ease-in;pointer-events:none}
 .layer-list a.highlight small,.layer-list a.highlight svg,.layer-list a.highlight span{color:var(--peach)}
 .layer-list span{transition:color .17s}
 .layer-list a.highlight svg{translate:5px 0}

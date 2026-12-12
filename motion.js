@@ -64,7 +64,9 @@
     const pitch=clamp(.57+incline+.038*Math.sin(oscillation*.7)-.255*p+arrival*.31,.16,1.36);
     const roll=.065-.16*p+.028*Math.sin(oscillation*.52);
     const gap=.155+.855*p+.023*Math.sin(oscillation*1.45)+arrival*.22;
-    const zoom=(.96-.13*p-.13*arrival)*(1-Math.sin(p*Math.PI)*.11);
+    // Keep the far bevel below the navigation as the stack tilts toward the viewer.
+    const clearance = p * clamp((pitch-.32)*2.5) * .127;
+    const zoom=(.96-.145*p-.13*arrival-clearance)*(1-Math.sin(p*Math.PI)*.11);
     const lift=.046+.02*Math.sin(oscillation*1.16);
     core?.render({time,yaw,pitch,roll,gap,zoom,lift,focus});
     scatter();
@@ -115,7 +117,7 @@
   for(const a of document.querySelectorAll('[data-level]')){
     const select=()=>highlight(Number(a.dataset.level));
     const clear=()=>highlight(3);
-    a.onmouseenter=a.onfocus=select;
+    a.onpointermove=a.onfocus=select;
     a.onmouseleave=a.onblur=clear;
   }
   hero.addEventListener('pointermove',e=>{
