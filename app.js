@@ -45,32 +45,6 @@ function notify(text) {
   noticeTimeout = setTimeout(() => { $('#notice').textContent = ''; }, 4200);
 }
 
-// Decoding before the fade keeps the cabin visible even on a slow connection.
-const scenes = ['Blue hour', 'Northern lights', 'First light'];
-const pictures = $$('.scenery');
-let requested = 0;
-async function setLandscape(index) {
-  requested = index;
-  const image = pictures[index];
-  if (!image.src) image.src = image.dataset.src;
-  try { await image.decode(); }
-  catch {
-    if (requested === index) notify('This landscape couldn’t load. Try again when connected.');
-    return;
-  }
-  if (requested !== index) return;
-  pictures.forEach((img, i) => img.classList.toggle('active', i === index));
-  $('.hero').dataset.scene = index;
-  $('#scene').textContent = scenes[index];
-}
-$$('[data-step]').forEach(b => {
-  b.onclick = () => setLandscape((requested + Number(b.dataset.step) + scenes.length) % scenes.length);
-  b.onpointerenter = () => {
-    const img = pictures[(requested + Number(b.dataset.step) + scenes.length) % scenes.length];
-    if (!img.src) img.src = img.dataset.src;
-  };
-});
-
 const frames = {
   home: 'Hearth’s welcome screen with sample projects and the Studios sidebar.',
   code: 'A sample chat about sorting trails with a TypeScript code example.',
@@ -94,8 +68,17 @@ function choices(selector, change) {
     };
   });
 }
+function selectView(view) {
+  for (const b of $$('[data-view]')) {
+    const active = b.dataset.view === view;
+    b.setAttribute('aria-pressed', String(active));
+    $('#' + b.dataset.view).hidden = !active;
+  }
+}
+choices('[data-view]', b => selectView(b.dataset.view));
 const screenShot = $('.screen img');
 choices('#screens button', btn => {
+  selectView('inspect');
   const id = btn.dataset.screen;
   screenShot.src = 'media/' + id + '.webp';
   screenShot.alt = frames[id];
@@ -268,7 +251,7 @@ function jump() {
   palette.showModal();
   search.focus();
 }
-$('#jump').onclick = jump;
+$('#jump').onclick = $('.hotkey').onclick = jump;
 search.oninput = results;
 search.onkeydown = e => {
   const link = list.querySelector('.current');
@@ -288,3 +271,117 @@ document.addEventListener('keydown', e => {
     jump();
   }
 });
+
+// A deterministic Plan → Build → Review exercise. The data stays in this page.
+(() => {
+  const trails=[
+    {name:'Juniper Ridge',visitors:46,distance:2.8,climb:180},
+    {name:'Moonrise Pass',visitors:7,distance:8.6,climb:640},
+    {name:'North Shore',visitors:23,distance:5.2,climb:40},
+    {name:'Wildflower Loop',visitors:15,distance:1.9,climb:75}
+  ];
+  const fields = {
+    visitors:['visitors per day','daily visitor counts','visitors'],
+    distance:['kilometres','trail lengths','km'],
+    climb:['metres of ascent','elevation gains','m ascent']
+  };
+  const button=$('#build'), process=$('#process'), patch=$('#changes');
+  let metric='visitors',stage=0,timer;
+  const results=$('.trails');
+  const rows=trails.map(t => {
+    const row=document.createElement('div');
+    row.innerHTML='<small></small><span>'+t.name+'</span><b></b>';
+    results.append(row);
+    return row;
+  });
+  function order(sorted) {
+    const before=rows.map(row=>row.getBoundingClientRect().top);
+    const list=sorted?[...trails].sort((a,b)=>a[metric]-b[metric]):trails;
+    list.forEach((trail,i)=>{
+      const row=rows[trails.indexOf(trail)];
+      row.firstChild.textContent='0'+(i+1);
+      row.lastChild.textContent=trail[metric]+' '+fields[metric][2];
+      results.append(row);
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    rows.forEach((row,i)=>{
+      const from=before[i]-row.getBoundingClientRect().top;
+      if(from) row.animate([{transform:'translateY('+from+'px)'},{transform:'none'}],
+        {duration:560,easing:'cubic-bezier(.22,.75,.24,1)'});
+    });
+  }
+  function update(next) {
+    clearTimeout(timer);
+    stage=next;
+    const [unit,criteria]=fields[metric];
+    const messages=[
+      'I’ll sort a copy by '+unit+', lowest first. The original list stays available if you change your mind.',
+      'Reading trails.ts and comparing '+criteria+'…',
+      'Preview ready. Check the new order on the right, then keep the change or try another sort.',
+      'Change kept in this demo. All four trails are still here. Undo to restore their original order.'
+    ];
+    const previous='  return trails;';
+    const replacement='  return trails.toSorted((a, b) =>\n    a.'+metric+' - b.'+metric+'\n  );';
+    const body=stage===2?'<span class="minus">−'+previous+'</span><span class="added">+'+
+      replacement.split('\n').join('\n+')+'</span>':(stage===3?replacement:previous)+'\n';
+    patch.innerHTML='function routes(trails) {\n'+body+'}';
+    process.textContent=messages[stage];
+    $('#review-state').textContent=['Original','Reading…','−1   +3','Saved in demo'][stage];
+    $('.author small').textContent=['Plan','Build','Review','Complete'][stage];
+    button.firstChild.textContent=['Build change ','Building… ','Keep change ','Undo change '][stage];
+    button.disabled=stage===1;
+    button.querySelector('svg').style.rotate=stage===3?'180deg':'0deg';
+    order(stage>=2);
+    if(stage===1)timer=setTimeout(()=>update(2),850);
+  }
+  choices('.prompts button', b=>{metric=b.dataset.sort;update(0);});
+  button.onclick=()=>update((stage+1)%4);
+  $('#reset-demo').onclick=()=>$('.prompts button').click();
+  update(0);
+})();
+
+// Draw the actual frequency bands of the instrumental as it plays.
+(() => {
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  canvas.width=1200;canvas.height=675;
+  $('.record').prepend(canvas);
+  const ctx=canvas.getContext('2d');
+  let audio,analyser,bins,frame;
+  function draw(){
+    if (music.paused) return;
+    analyser.getByteFrequencyData(bins);
+    ctx.clearRect(0,0,1200,675);
+    const gradient=ctx.createLinearGradient(0,0,1200,0);
+    gradient.addColorStop(0,'#ff632d00');
+    gradient.addColorStop(.15,'#ff9e72');
+    gradient.addColorStop(.5,'#fffcf3');
+    gradient.addColorStop(.85,'#c1d5f6');
+    gradient.addColorStop(1,'#ffdfb500');
+    ctx.fillStyle=gradient;
+    for(let i=0;i<120;i++){
+      const j=Math.abs(60-i);
+      const sample=bins[1+Math.round(j*j/19)];
+      const height=2+Math.pow(sample/255,2)*306;
+      ctx.fillRect(i*10,246-height*.5,4,height);
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  music.addEventListener('play',()=>{
+    if (!window.AudioContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!audio){
+      audio=new AudioContext();
+      const track=audio.createMediaElementSource(music);
+      analyser=audio.createAnalyser();
+      analyser.fftSize=4096;
+      analyser.smoothingTimeConstant=.86;
+      track.connect(analyser);
+      track.connect(audio.destination);
+      bins=new Uint8Array(analyser.frequencyBinCount);
+    }
+    audio.resume();
+    cancelAnimationFrame(frame);
+    draw();
+  });
+  music.addEventListener('pause',()=>cancelAnimationFrame(frame));
+})();
